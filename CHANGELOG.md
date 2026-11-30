@@ -1,5 +1,17 @@
 # Change Log
 
+## [0.1.60] - 2026-12-01
+
+### Added
+
+- **`stepfun/Step-5` added to catalog** (105 models) — StepFun's flagship agentic coding model, now served by the live API and replacing the preview:
+  - `stepfun/Step-5` ("Step 5", 1,000,000 ctx, 65,536 max output, openai protocol, vision on, `low,medium,high` efforts) — commandcode.ai shows Text input, Vision and Reasoning badges. No StepFun first-party reasoning doc was found for Step 5; the ladder follows the same-family step-5-preview documentation on third-party platforms (`reasoning_effort` low/medium/high) and the sibling Step 3.7 Flash.
+- The gateway effort probe was not run for this model in this release (no API key on the run host); the decision in `docs/effort-decisions.json` rests on vendor-family and aggregator documentation.
+
+### Removed
+
+- **`stepfun/Step-5-Preview` removed from catalog** — the live Command Code API no longer serves it (commandcode.ai lists it as Retired), so the dead id is dropped from `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md` and the README.
+
 ## [0.1.59] - 2026-11-24
 
 ### Added

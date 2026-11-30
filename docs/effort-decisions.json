@@ -289,14 +289,14 @@
     "source": "Corrected (no efforts) -> low,medium,high. commandcode.ai/models/minimax-m3: Reasons+Image badges on (the only MiniMax row with a Reasons badge); probe 2026-10-02: omitted reasoning=0 but high rung reasoning=408 on the hard-prompt confirm, off rejected — reasoning model. pi-ai vendor file (minimax:MiniMax-M3) has reasoning:true with no map (generic default). Conservative default ladder low,medium,high: vendor docs publish no rung list.",
     "decided": "2026-10-02"
   },
-  "stepfun/Step-5-Preview": {
+  "stepfun/Step-5": {
     "efforts": [
       "low",
       "medium",
       "high"
     ],
-    "source": "Kept catalog ladder low,medium,high. No pi-ai entry; commandcode.ai/models/step-5-preview: '600B sparse-MoE agentic coding', Reasons badge on, Go tier; probe 2026-10-02: thinks by default (reasoning=138/42), off rejected 400 — reasoning model. Full probe: low..max all 200 but per-rung token counts noisy (86/80/85/110/98), so the ladder stays the curated low,medium,high.",
-    "decided": "2026-10-02"
+    "source": "Step 5 replaces the retired stepfun/Step-5-Preview (commandcode.ai/models lists Preview as Retired, Step 5 as 1M ctx, Text input + Vision + Reasoning badges). No StepFun first-party Step 5 reasoning doc found; third-party docs for the same-family step-5-preview list reasoning_effort low|medium|high (inference.net reasoning docs, CometAPI guide), OpenRouter stepfun/step-5 advertises reasoning_effort + text/image/video input, and sibling Step-3.7-Flash shares low,medium,high. Kept the Preview ladder low,medium,high. Gateway probe not run (no COMMANDCODE_API_KEY on the run host), so default-on/off-rejected is carried over from the Preview probe (2026-10-02), not re-measured.",
+    "decided": "2026-12-01"
   },
   "xiaomi/mimo-v2.6-pro": {
     "efforts": [

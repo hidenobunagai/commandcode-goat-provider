@@ -49,7 +49,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `meta/muse-spark-1.2`                    | Muse Spark 1.2                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | Yes    |
 | `meta/muse-spark-1.2-contributor`        | Muse Spark 1.2 Contributor        | 1,048,576      | 131,072    | Responses     | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `stepfun/Step-3.7-Flash`                 | Step 3.7 Flash                    | 256K           | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | Yes    |
-| `stepfun/Step-5-Preview`                 | Step 5 Preview                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | Yes    |
+| `stepfun/Step-5`                         | Step 5                            | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | Yes    |
 | `tencent/hy4-flash`                      | Tencent Hy4 Flash                 | 1,024,000      | 131,072    | OpenAI        | ✓ (`low,high`)                  | Yes    |
 | `tencent/hy4`                            | Tencent Hy4                       | 1,024,000      | 131,072    | OpenAI        | ✓ (`low,high`)                  | Yes    |
 | `tencent/hy4-preview`                    | Tencent Hy4 Preview               | 1M             | 65,536     | OpenAI        | ✓ (`low,high`)                  | No     |
