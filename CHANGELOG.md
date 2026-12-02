@@ -1,5 +1,14 @@
 # Change Log
 
+## [0.1.61] - 2026-12-03
+
+### Added
+
+- **`zai-org/GLM-5.4` and `amazon/ergo-1.0` added to catalog** (107 models) — both now served by the live API:
+  - `zai-org/GLM-5.4` ("GLM-5.4", 1,000,000 ctx, 131,072 max output, GOAT tier, openai protocol, vision on, `low,high,max` efforts) — commandcode.ai shows Reasons and Image input badges. Z.AI's thinking guide states that GLM-5.4 accepts only `max`/`high`/`low` for `reasoning_effort` and cannot disable thinking, the same ladder as GLM-5.3.
+  - `amazon/ergo-1.0` ("Ergo 1.0", 1,048,576 ctx, 131,072 max output, Go tier, openai protocol, text-only) — commandcode.ai shows Reasons and Text input badges. The Hugging Face model card says Ergo always reasons with a fixed effort and OpenRouter exposes no `reasoning_effort` parameter, so it has no effort picker (same shape as Flint).
+- The gateway effort probe was not run for these models in this release (no API key on the run host); the decisions in `docs/effort-decisions.json` rest on vendor and aggregator documentation.
+
 ## [0.1.60] - 2026-12-01
 
 ### Added

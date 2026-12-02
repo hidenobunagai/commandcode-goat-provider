@@ -42,6 +42,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `z-ai/glm-5.3-flash`                     | GLM-5.3 Flash                     | 1M             | 65,536     | OpenAI        | low, high, max                  | Yes    |
 | `z-ai/glm-5.3-flashx`                    | GLM-5.3 FlashX                    | 1M             | 65,536     | OpenAI        | low, high, max                  | Yes    |
 | `zai-org/GLM-5.3`                        | GLM-5.3                           | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✗      |
+| `zai-org/GLM-5.4`                        | GLM-5.4                           | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | Yes    |
 | `MiniMaxAI/MiniMax-M3`                   | MiniMax M3                        | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `xai/grok-4.5`                           | Grok 4.5                          | 500K           | 65,536     | OpenAI        | low, medium, high, xhigh        | Yes    |
 | `meta/muse-spark-1.3`                    | Muse Spark 1.3                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | Yes    |
@@ -107,6 +108,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `claude-haiku-5-5`                       | Claude Haiku 5.5                  | 1,000,000      | 65,536     | Anthropic     | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `stealth/glyph-cluster:free`             | Glyph Cluster                     | 256,000        | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✗      |
 | `recursive/flint-v1.0:free`              | Flint                             | 262,144        | 131,072    | OpenAI        | -                               | ✗      |
+| `amazon/ergo-1.0`                        | Ergo 1.0                          | 1,048,576      | 131,072    | OpenAI        | -                               | ✗      |
 | `mistral/mistral-large-4`                | Mistral Large 4                   | 524,288        | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `google/gemini-4-neon`                   | Gemini 4 Neon                     | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |

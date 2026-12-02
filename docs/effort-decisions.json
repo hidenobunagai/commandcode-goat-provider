@@ -770,5 +770,19 @@
     ],
     "source": "Thinking Machines' own API reference for Inkling 2 Mini was not located; the Hugging Face model card (thinkingmachines/Inkling-2-Mini) only notes that 'setting reasoning effort to its minimum does not fully disable reasoning'. OpenRouter live metadata for thinkingmachines/inkling-2-mini (2026-11-24): reasoning not mandatory, default enabled, supported_efforts max/high/medium/low/minimal/none, default high; input text+image. commandcode.ai/models/inkling-2-mini badges: Reasons before answering, Text input, Image input; Go and above; $0.075/$0.30. Gateway rungs low, medium, high, max kept (no xhigh offered by the vendor), same ladder as sibling thinkingmachines/inkling, inkling-small and inkling-2-small:free. No pi-ai entry yet. probe not run 2026-11-24: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-11-24"
+  },
+  "zai-org/GLM-5.4": {
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "source": "Z.AI thinking guide (docs.z.ai/guides/capabilities/thinking): 'For GLM-5.4, GLM-5.3 and GLM-5.3-Flash, only max, high and low are supported. Any other input will result in an error' (none/minimal/low->low, medium/high->high, xhigh/max->max); thinking.type disabled is rejected (forced thinking), default and recommended reasoning_effort is max. Z.AI GLM-5.4 model page (docs.z.ai/guides/llm/glm-5.4): input Video/Image/Text/File, 1M context, 128K max output, 'Text parameters are consistent with GLM-5.3'. commandcode.ai/models/glm-5-4 badges: Reasons before answering, Text input, Image input; GOAT and above; released 2026-12-01. Gateway rungs low, high, max mapped 1:1 (same ladder as zai-org/GLM-5.3). probe not run 2026-12-03: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-03"
+  },
+  "amazon/ergo-1.0": {
+    "efforts": [],
+    "source": "Reasoning model with a fixed effort, so no picker. Hugging Face model card (Amazon-FMR/Ergo): 'Fixed reasoning effort: Amazon Ergo always reasons'; OpenRouter live metadata for amazon/ergo-1.0 (2026-12-03): reasoning mandatory and default-enabled, supported_parameters list 'reasoning'/'include_reasoning' but no 'reasoning_effort'; input text only. commandcode.ai/models/ergo-1-0 badges: Reasons before answering, Text input, Text output (no vision); Go and above; released 2026-12-01. Same shape as recursive/flint-v1.0:free (kept out of EFFORTS_MAP). probe not run 2026-12-03: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-03"
   }
 }

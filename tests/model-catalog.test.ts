@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(105);
+  expect(FALLBACK_MODELS.length).toBe(107);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -512,4 +512,29 @@ test("includes the 2026-11-24 new model with curated capabilities", () => {
   expect(mini.supportedReasoningEfforts).toEqual(["low", "medium", "high", "max"]);
   expect(mini.contextWindow).toBe(1_048_576);
   expect(mini.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-03 new models with curated capabilities", () => {
+  // GLM-5.4: openai protocol, vision on, low/high/max ladder (Z.AI: only max/high/low are accepted)
+  const glm = inferModelInfo({ id: "zai-org/GLM-5.4", name: "GLM-5.4", context_length: 1_000_000 });
+  expect(glm.apiFormat).toBe("openai");
+  expect(glm.supportsVision).toBe(true);
+  expect(glm.supportsThinking).toBe(true);
+  expect(glm.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  expect(glm.contextWindow).toBe(1_000_000);
+  expect(glm.maxOutput).toBe(131_072);
+
+  // Ergo 1.0: text-only reasoning model with a fixed effort, so no picker (same shape as Flint)
+  const ergo = inferModelInfo({
+    id: "amazon/ergo-1.0",
+    name: "Ergo 1.0",
+    context_length: 1_048_576,
+  });
+  expect(ergo.apiFormat).toBe("openai");
+  expect(ergo.isUserSelectable).toBe(true);
+  expect(ergo.supportsVision).toBe(false);
+  expect(ergo.supportsThinking).toBe(false);
+  expect(ergo.supportedReasoningEfforts).toBeUndefined();
+  expect(ergo.contextWindow).toBe(1_048_576);
+  expect(ergo.maxOutput).toBe(131_072);
 });
