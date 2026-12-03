@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.62] - 2026-12-03
+
+### Fixed
+
+- **SSE reader no longer silently truncates an over-long line** — `readSseLines` previously cleared its 1 MB assembly buffer on overflow, discarding the start of the pending line so the surviving tail was parsed as a malformed line and the response could be finalized as truncated-but-complete. Complete lines are now yielded intact however large the chunk carrying them (including a line split across chunks), and only a single line that exceeds 1 MB without a newline fails the stream with the new `SseBufferOverflowError`, so the streaming handlers treat the attempt as failed and can retry instead.
+- **CI OSV scan failures for newly disclosed dependency vulnerabilities are fixed** — `cross-spawn` is overridden to `^7.1.0` (resolved 7.1.2, fixing the Critical GHSA-ghv9-86vm-4v8m; `cross-spawn` joins the bunfig minimum-release-age excludes like the other security-pinned packages), and the new `glob` (GHSA-qxr8-q827-836c) and `minimatch` (GHSA-c859-jr93-m5j4) advisories are ignored with the same dev-only reasoning as the earlier glob/minimatch advisories: both come only from packaging, lint and test tooling (@vscode/vsce, eslint, jest), not from anything shipped in the extension, and the fixes exist only in new majors their dependents do not accept.
+
 ## [0.1.61] - 2026-12-03
 
 ### Added

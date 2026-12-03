@@ -44,3 +44,11 @@ reason = "Transitive dev dependency via minimatch 10.2.6 (@vscode/vsce and its g
 [[IgnoredVulns]]
 id = "GHSA-fc5q-39xc-vjpf"
 reason = "Transitive dev dependency via micromatch 4.0.8 and jest-util (picomatch 2.3.2; also 4.0.5 via tinyglobby); dev/test tooling only, not shipped in the extension; no fixed version published (ReDoS)"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "Transitive dev dependency from @vscode/vsce via glob 13.0.6 (packaging tooling only, not shipped in the extension); fix requires major 14.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "Transitive dev dependency via minimatch 10.2.6 (@vscode/vsce and its glob 13.0.6) and 3.1.5 (jest via glob 7.2.3); dev/test tooling only, not shipped in the extension; fix requires major 11.x bump"
