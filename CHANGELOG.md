@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.63] - 2026-12-04
+
+### Added
+
+- **`minimax/minimax-m4`, `thinkingmachines/inkling-2-small`, `reflection/beam-contributor:free` and `subquadratic/subq-savant-1.4` added to catalog** (111 models) — all four are now served by the live API; commandcode.ai shows Reasons badges for each:
+  - `minimax/minimax-m4` ("MiniMax M4", 1,000,000 ctx, 131,072 max output, Go tier, openai protocol, vision on, `low,medium,high,xhigh,max` efforts) — OpenRouter metadata shows mandatory reasoning with those five efforts (default `max`), the same ladder as MiniMax M3.1 Flash.
+  - `thinkingmachines/inkling-2-small` ("Inkling 2 Small", 1,000,000 ctx, 131,072 max output, Go tier, openai protocol, vision on, `low,medium,high,max` efforts) — same ladder as the other Inkling 2 models; OpenRouter lists no `xhigh`.
+  - `reflection/beam-contributor:free` ("Beam 1.0 Contributor", 1,048,576 ctx, 131,072 max output, free, openai protocol, text-only, `low,medium,high,xhigh,max` efforts) — the contributor-program variant of Reflection Beam 1.0; OpenRouter lists mandatory reasoning with all five efforts.
+  - `subquadratic/subq-savant-1.4` ("SubQ Savant 1.4", 4,194,304 ctx, 131,072 max output, Go tier, openai protocol, vision on, `low,high,max` efforts) — SubQ's API docs accept `reasoning_effort` low, high (default) or max, and reasoning cannot be turned off.
+- The gateway effort probe was not run for these models in this release (no API key on the run host); the decisions in `docs/effort-decisions.json` rest on vendor and aggregator documentation.
+
 ## [0.1.62] - 2026-12-03
 
 ### Fixed

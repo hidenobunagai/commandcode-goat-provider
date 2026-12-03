@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(107);
+  expect(FALLBACK_MODELS.length).toBe(111);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -537,4 +537,53 @@ test("includes the 2026-12-03 new models with curated capabilities", () => {
   expect(ergo.supportedReasoningEfforts).toBeUndefined();
   expect(ergo.contextWindow).toBe(1_048_576);
   expect(ergo.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-04 new models with curated capabilities", () => {
+  // MiniMax M4: openai protocol, vision on, always reasons with the full five-rung ladder
+  const m4 = inferModelInfo({
+    id: "minimax/minimax-m4",
+    name: "MiniMax M4",
+    context_length: 1_000_000,
+  });
+  expect(m4.apiFormat).toBe("openai");
+  expect(m4.supportsVision).toBe(true);
+  expect(m4.supportsThinking).toBe(true);
+  expect(m4.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+  expect(m4.contextWindow).toBe(1_000_000);
+
+  // Inkling 2 Small: same low/medium/high/max ladder as the other Inkling 2 models
+  const small = inferModelInfo({
+    id: "thinkingmachines/inkling-2-small",
+    name: "Inkling 2 Small",
+    context_length: 1_000_000,
+  });
+  expect(small.apiFormat).toBe("openai");
+  expect(small.supportsVision).toBe(true);
+  expect(small.supportsThinking).toBe(true);
+  expect(small.supportedReasoningEfforts).toEqual(["low", "medium", "high", "max"]);
+
+  // Beam 1.0 Contributor: text-only reasoning model, full five-rung ladder
+  const beam = inferModelInfo({
+    id: "reflection/beam-contributor:free",
+    name: "Beam 1.0 Contributor",
+    context_length: 1_048_576,
+  });
+  expect(beam.apiFormat).toBe("openai");
+  expect(beam.supportsVision).toBe(false);
+  expect(beam.supportsThinking).toBe(true);
+  expect(beam.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+  expect(beam.contextWindow).toBe(1_048_576);
+
+  // SubQ Savant 1.4: vision on, low/high/max ladder (SubQ API: reasoning cannot be turned off)
+  const subq = inferModelInfo({
+    id: "subquadratic/subq-savant-1.4",
+    name: "SubQ Savant 1.4",
+    context_length: 4_194_304,
+  });
+  expect(subq.apiFormat).toBe("openai");
+  expect(subq.supportsVision).toBe(true);
+  expect(subq.supportsThinking).toBe(true);
+  expect(subq.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  expect(subq.contextWindow).toBe(4_194_304);
 });
