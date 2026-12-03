@@ -2,7 +2,7 @@
 import { STREAM_READ_TIMEOUT_MS } from "../constants";
 import { debugLog } from "../output-channel";
 
-/** 1 MB safety cap on the line assembly buffer. */
+/** 1 MB safety cap on a single not-yet-terminated line in the assembly buffer. */
 const MAX_SSE_BUFFER_SIZE = 1024 * 1024;
 
 /**
@@ -29,14 +29,44 @@ export class SseReadTimeoutError extends Error {
 }
 
 /**
+ * Thrown when a single SSE line grows past the safety cap without a newline.
+ *
+ * The reader previously cleared the assembly buffer on overflow, which
+ * silently discarded the start of the pending line: the tail that survived
+ * was then handed to the caller as if it were a complete line, its JSON
+ * parse failed as a generic "malformed SSE" line, and a response cut in
+ * this way could be finalized as truncated-but-complete.  Throwing lets
+ * the OpenAI / Anthropic handlers treat the attempt as failed (and run
+ * their retry logic) instead.  Complete lines are never subject to the
+ * cap: they are yielded as soon as their newline arrives, however large
+ * the chunk that carried them, so only a genuinely unterminated line can
+ * trigger this error.
+ */
+export class SseBufferOverflowError extends Error {
+  readonly bufferSize: number;
+  readonly limit: number;
+
+  constructor(bufferSize: number, limit: number = MAX_SSE_BUFFER_SIZE) {
+    super(
+      `SSE line exceeded the ${limit}-byte buffer limit without a newline (buffered ${bufferSize} chars)`,
+    );
+    this.name = "SseBufferOverflowError";
+    this.bufferSize = bufferSize;
+    this.limit = limit;
+  }
+}
+
+/**
  * Read an SSE response body line by line.
  *
  * Shared by the OpenAI and Anthropic streaming paths.  Handles the per-read
  * timeout (a stalled stream is cancelled and surfaced as an
  * {@link SseReadTimeoutError} so the caller can treat the attempt as
- * failed instead of complete), the buffer safety cap, and final-buffer
- * flushing.  Yields raw lines; callers are responsible for interpreting
- * `data:` prefixes, `[DONE]` markers, and JSON parsing.
+ * failed instead of complete), the single-line buffer safety cap (an
+ * unterminated line past the cap surfaces as an
+ * {@link SseBufferOverflowError} rather than being silently truncated),
+ * and final-buffer flushing.  Yields raw lines; callers are responsible
+ * for interpreting `data:` prefixes, `[DONE]` markers, and JSON parsing.
  */
 export async function* readSseLines(
   body: ReadableStream<Uint8Array>,
@@ -68,16 +98,23 @@ export async function* readSseLines(
       if (done) break;
 
       const text = decoder.decode(value, { stream: true });
-      if (buffer.length + text.length > MAX_SSE_BUFFER_SIZE) {
-        debugLog("readSseLines", "SSE buffer exceeded 1 MB — flushing");
-        buffer = "";
-      }
       buffer += text;
       const lines = buffer.split("\n");
       buffer = lines.pop() ?? "";
 
       for (const line of lines) {
         yield line;
+      }
+
+      // The cap applies only to what remains: one line that has not been
+      // terminated yet.  Complete lines above were yielded intact even
+      // when the chunk carrying them exceeded the cap on its own.
+      if (buffer.length > MAX_SSE_BUFFER_SIZE) {
+        debugLog(
+          "readSseLines",
+          `SSE line exceeded ${MAX_SSE_BUFFER_SIZE} chars without a newline — failing the stream`,
+        );
+        throw new SseBufferOverflowError(buffer.length);
       }
     }
 
