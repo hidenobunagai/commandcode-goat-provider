@@ -825,5 +825,10 @@
     ],
     "source": "SubQ API docs (docs.subq.ai/endpoints/chat-completions-api): reasoning_effort is low, high (default) or max; 'Reasoning cannot be turned off' (none rejected 400 unsupported_value); AI SDK SubQ provider page confirms the same three values and that Savant always reasons. Input text, image and PDF. commandcode.ai/models: Text input, Vision, Reasoning badges, Go and above; 4.19M context; released 2026-12-02. Gateway rungs low, high, max mapped 1:1. probe not run 2026-12-04: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-12-04"
+  },
+  "recursive/flint-v1.1:free": {
+    "efforts": [],
+    "source": "Reasoning model with no effort control, so no picker. Same Recursive Flint family as recursive/flint-v1.0:free (same pretrained base, revised post-training; HF RecursiveSI/flint-v1.1). OpenRouter recursive/flint-v1.1:free live metadata (2026-12-05): reasoning mandatory, supported_parameters list 'reasoning'/'include_reasoning' but no 'reasoning_effort'; input text only. commandcode.ai/models/flint-v1-1-free: open-weight MoE coding model, 2.5B active, 262K context, Go and above, released 2026-12-02; no effort control documented. probe not run 2026-12-05: COMMANDCODE_API_KEY unavailable to this run. Revisit if Recursive or Command Code documents effort levels.",
+    "decided": "2026-12-05"
   }
 }

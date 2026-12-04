@@ -469,10 +469,10 @@ test("includes the 2026-11-18 new models with curated capabilities", () => {
   expect(hy4.contextWindow).toBe(1_024_000);
   expect(hy4.maxOutput).toBe(131_072);
 
-  // Flint: reasons on every request but exposes no effort control, text-only
+  // Flint 1.1 (replaces Flint 1.0): reasons on every request but exposes no effort control, text-only
   const flint = inferModelInfo({
-    id: "recursive/flint-v1.0:free",
-    name: "Flint",
+    id: "recursive/flint-v1.1:free",
+    name: "Flint 1.1",
     context_length: 262_144,
   });
   expect(flint.apiFormat).toBe("openai");

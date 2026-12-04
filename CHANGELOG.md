@@ -1,5 +1,13 @@
 # Change Log
 
+## [0.1.64] - 2026-12-05
+
+### Added
+
+- **`recursive/flint-v1.1:free` added to catalog, replacing `recursive/flint-v1.0:free`** (111 models) — the live API now serves Flint 1.1 and no longer serves Flint 1.0, so the dead id is dropped from `OFFICIAL_MODELS`, `PROTOCOL_MAP`, `docs/models.md` and the README:
+  - `recursive/flint-v1.1:free` ("Flint 1.1", 262,144 ctx, 131,072 max output, free, Go tier, openai protocol, text-only, no effort picker) — an open-weight MoE coding model (about 2.5B active of 39.8B total) that reasons on every request; OpenRouter lists reasoning as mandatory with no `reasoning_effort` parameter and text-only input, and commandcode.ai shows no effort control, so the thinking-effort selector is not shown (same shape as Flint 1.0). Reasoning output still streams normally.
+- The gateway effort probe was not run for this model in this release (no API key on the run host); the decision in `docs/effort-decisions.json` rests on vendor and aggregator documentation.
+
 ## [0.1.63] - 2026-12-04
 
 ### Added
