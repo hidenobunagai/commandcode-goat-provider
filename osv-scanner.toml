@@ -52,3 +52,7 @@ reason = "Transitive dev dependency from @vscode/vsce via glob 13.0.6 (packaging
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 reason = "Transitive dev dependency via minimatch 10.2.6 (@vscode/vsce and its glob 13.0.6) and 3.1.5 (jest via glob 7.2.3); dev/test tooling only, not shipped in the extension; fix requires major 11.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "Transitive dev dependency via glob 13.0.6 (@vscode/vsce, packaging tooling) and glob 7.2.3 (jest, test tooling), not shipped in the extension; fix requires major 14.x bump"
