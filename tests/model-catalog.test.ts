@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(111);
+  expect(FALLBACK_MODELS.length).toBe(112);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -586,4 +586,17 @@ test("includes the 2026-12-04 new models with curated capabilities", () => {
   expect(subq.supportsThinking).toBe(true);
   expect(subq.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   expect(subq.contextWindow).toBe(4_194_304);
+  // Tinsel Alpha (free stealth): vision on, reasoning is mandatory and fixed at max, so no effort picker
+  const tinsel = inferModelInfo({
+    id: "stealth/tinsel-alpha:free",
+    name: "Tinsel Alpha",
+    context_length: 1_048_576,
+  });
+  expect(tinsel.apiFormat).toBe("openai");
+  expect(tinsel.isUserSelectable).toBe(true);
+  expect(tinsel.supportsVision).toBe(true);
+  expect(tinsel.supportsThinking).toBe(false);
+  expect(tinsel.supportedReasoningEfforts).toBeUndefined();
+  expect(tinsel.contextWindow).toBe(1_048_576);
+  expect(tinsel.maxOutput).toBe(131_072);
 });

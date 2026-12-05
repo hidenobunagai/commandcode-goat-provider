@@ -113,6 +113,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `thinkingmachines/inkling-2-small`       | Inkling 2 Small                   | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high,max`)       | ✓      |
 | `reflection/beam-contributor:free`       | Beam 1.0 Contributor              | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✗      |
 | `subquadratic/subq-savant-1.4`           | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
+| `stealth/tinsel-alpha:free`              | Tinsel Alpha                      | 1,048,576      | 131,072    | OpenAI        | -                               | ✓      |
 | `mistral/mistral-large-4`                | Mistral Large 4                   | 524,288        | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `google/gemini-4-neon`                   | Gemini 4 Neon                     | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |

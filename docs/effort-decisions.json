@@ -830,5 +830,10 @@
     "efforts": [],
     "source": "Reasoning model with no effort control, so no picker. Same Recursive Flint family as recursive/flint-v1.0:free (same pretrained base, revised post-training; HF RecursiveSI/flint-v1.1). OpenRouter recursive/flint-v1.1:free live metadata (2026-12-05): reasoning mandatory, supported_parameters list 'reasoning'/'include_reasoning' but no 'reasoning_effort'; input text only. commandcode.ai/models/flint-v1-1-free: open-weight MoE coding model, 2.5B active, 262K context, Go and above, released 2026-12-02; no effort control documented. probe not run 2026-12-05: COMMANDCODE_API_KEY unavailable to this run. Revisit if Recursive or Command Code documents effort levels.",
     "decided": "2026-12-05"
+  },
+  "stealth/tinsel-alpha:free": {
+    "efforts": [],
+    "source": "Reasoning model whose effort is fixed at max, so no picker (one rung is no choice). OpenRouter stealth/tinsel-alpha live metadata (2026-12-06): reasoning mandatory, supported_efforts ['max'], default_effort 'max'; input text, image, video, file and audio; 1,048,576 ctx. commandcode.ai/models/tinsel-alpha-free: Reasons before answering, Text input, Image input, Text output (vision on); free while the stealth preview lasts; released 2026-12-04; protocol openai (/chat/completions, /responses). Same shape as amazon/ergo-1.0 (kept out of EFFORTS_MAP). Probe not run 2026-12-06: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-06"
   }
 }

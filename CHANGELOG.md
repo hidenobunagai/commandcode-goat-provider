@@ -1,5 +1,13 @@
 # Change Log
 
+## [0.1.65] - 2026-12-06
+
+### Added
+
+- **`stealth/tinsel-alpha:free` added to catalog** (112 models) — now served by the live API:
+  - `stealth/tinsel-alpha:free` ("Tinsel Alpha", 1,048,576 ctx, 131,072 max output, free stealth preview, openai protocol, vision on, no effort picker) — a small stealth model for focused code edits and tool calls. commandcode.ai shows Reasons, Text input and Image input badges; OpenRouter lists reasoning as mandatory with `max` as the only supported effort, so there is no real choice to offer and the thinking-effort selector is not shown (same shape as Ergo 1.0). Reasoning output still streams normally.
+- The gateway effort probe was not run for this model in this release (no API key on the run host); the decision in `docs/effort-decisions.json` rests on aggregator and commandcode.ai metadata.
+
 ## [0.1.64] - 2026-12-05
 
 ### Added
