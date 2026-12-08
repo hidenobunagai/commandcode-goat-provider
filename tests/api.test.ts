@@ -105,6 +105,115 @@ describe("fetchWithRetry", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it("retries immediately when Retry-After is 0 instead of using exponential backoff", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0.99);
+    const delays: number[] = [];
+    const originalSetTimeout = global.setTimeout;
+    jest.spyOn(global, "setTimeout").mockImplementation(((
+      cb: (...args: unknown[]) => void,
+      ms?: number,
+      ...args: unknown[]
+    ) => {
+      if (typeof ms === "number") delays.push(ms);
+      return originalSetTimeout(cb, 0, ...args);
+    }) as any);
+    const ok = { ok: true, status: 200, statusText: "OK", headers: new Headers() } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: new Headers({ "retry-after": "0" }),
+      } as any)
+      .mockResolvedValueOnce(ok);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(ok);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(delays).toEqual([0]);
+  });
+
+  it("retries immediately when Retry-After is an HTTP-date in the past", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0.99);
+    const delays: number[] = [];
+    const originalSetTimeout = global.setTimeout;
+    jest.spyOn(global, "setTimeout").mockImplementation(((
+      cb: (...args: unknown[]) => void,
+      ms?: number,
+      ...args: unknown[]
+    ) => {
+      if (typeof ms === "number") delays.push(ms);
+      return originalSetTimeout(cb, 0, ...args);
+    }) as any);
+    const ok = { ok: true, status: 200, statusText: "OK", headers: new Headers() } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: new Headers({ "retry-after": new Date(Date.now() - 60_000).toUTCString() }),
+      } as any)
+      .mockResolvedValueOnce(ok);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(ok);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(delays).toEqual([0]);
+  });
+
+  it("ignores a malformed Retry-After value instead of parsing its leading digits", async () => {
+    // "300abc" was previously read as 300 seconds, which exceeds the max
+    // delay, so the 429 response was returned without any retry at all.
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const ok = { ok: true, status: 200, statusText: "OK", headers: new Headers() } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: new Headers({ "retry-after": "300abc" }),
+      } as any)
+      .mockResolvedValueOnce(ok);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(ok);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("honours a future HTTP-date Retry-After", async () => {
+    const delays: number[] = [];
+    const originalSetTimeout = global.setTimeout;
+    jest.spyOn(global, "setTimeout").mockImplementation(((
+      cb: (...args: unknown[]) => void,
+      ms?: number,
+      ...args: unknown[]
+    ) => {
+      if (typeof ms === "number") delays.push(ms);
+      return originalSetTimeout(cb, 0, ...args);
+    }) as any);
+    const ok = { ok: true, status: 200, statusText: "OK", headers: new Headers() } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: new Headers({ "retry-after": new Date(Date.now() + 10_000).toUTCString() }),
+      } as any)
+      .mockResolvedValueOnce(ok);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(ok);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(delays).toHaveLength(1);
+    // 10 s requested, ±25% jitter, with some elapsed time before parsing.
+    expect(delays[0]).toBeGreaterThan(5_000);
+    expect(delays[0]).toBeLessThanOrEqual(12_500);
+  });
+
   it("rejects streamChatCompletion with clear message when Retry-After exceeds limit", async () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,

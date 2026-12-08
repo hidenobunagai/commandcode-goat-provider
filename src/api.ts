@@ -19,21 +19,29 @@ function isRetryableHttpError(status: number): boolean {
 
 /**
  * Read Retry-After header value in milliseconds.
- * Supports both seconds (integer) and HTTP-date formats.
+ * Supports both delay-seconds and HTTP-date formats (RFC 9110 §10.2.3).
+ *
+ * The delay-seconds form is accepted only when the whole value is digits:
+ * the previous `parseInt` parsing silently accepted garbage such as
+ * "300abc" as 300 seconds (which then exceeded the max delay and aborted
+ * the retry altogether) and would have read a digit-leading date as a
+ * handful of seconds.  A value of "0" is a real instruction to retry
+ * immediately, not an absence of guidance, and an HTTP-date in the past
+ * likewise means the wait is already over (0 ms) rather than "fall back
+ * to exponential backoff" — `Date.parse` even accepts bare numbers such
+ * as "0" as calendar years, so the seconds form must be claimed first.
  */
 function getRetryAfterMs(response: Response): number | undefined {
-  const raw = response.headers.get("retry-after");
+  const raw = response.headers.get("retry-after")?.trim();
   if (!raw) return undefined;
 
-  const seconds = Number.parseInt(raw, 10);
-  if (Number.isFinite(seconds) && seconds > 0) {
-    return seconds * 1000;
+  if (/^\d+$/.test(raw)) {
+    return Number.parseInt(raw, 10) * 1000;
   }
 
   const httpDate = Date.parse(raw);
   if (Number.isFinite(httpDate)) {
-    const delay = httpDate - Date.now();
-    return delay > 0 ? delay : undefined;
+    return Math.max(httpDate - Date.now(), 0);
   }
 
   return undefined;
@@ -44,7 +52,7 @@ function getRetryAfterMs(response: Response): number | undefined {
  * This prevents thundering herd when multiple clients retry simultaneously.
  */
 function calculateRetryDelay(attempt: number, retryAfter?: number): number {
-  if (retryAfter !== undefined && retryAfter > 0) {
+  if (retryAfter !== undefined) {
     // Add jitter to server-provided retry-after (±25%)
     // When exceeding MAX_RETRY_DELAY_MS, caller fails immediately instead of retrying
     const jitter = retryAfter * 0.25 * (Math.random() * 2 - 1);
