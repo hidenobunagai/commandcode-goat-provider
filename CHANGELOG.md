@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.66] - 2026-12-08
+
+### Fixed
+
+- **`Retry-After` parsing is now strict, and `0` / a past HTTP-date mean retry immediately** — `getRetryAfterMs` previously used `parseInt`, so a malformed value such as `300abc` was read as 300 seconds (exceeding the max retry delay, so a 429/503 response was returned with no retry at all), while `Retry-After: 0` and an HTTP-date in the past fell through to exponential backoff instead of the immediate retry the server asked for (`Date.parse` even reads a bare `0` as a calendar year). The delay-seconds form is now accepted only when the whole value is digits, `0` yields a 0 ms delay, and a past HTTP-date is clamped to 0 ms; unparseable values are ignored and the normal backoff applies.
+
 ## [0.1.65] - 2026-12-06
 
 ### Added
