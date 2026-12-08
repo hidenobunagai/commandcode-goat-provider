@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(112);
+  expect(FALLBACK_MODELS.length).toBe(113);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -599,4 +599,18 @@ test("includes the 2026-12-04 new models with curated capabilities", () => {
   expect(tinsel.supportedReasoningEfforts).toBeUndefined();
   expect(tinsel.contextWindow).toBe(1_048_576);
   expect(tinsel.maxOutput).toBe(131_072);
+
+  // Crux Alpha (free stealth): vision on, reasoning with a single `high` rung (off | high)
+  const crux = inferModelInfo({
+    id: "stealth/crux-alpha:free",
+    name: "Crux Alpha",
+    context_length: 1_048_576,
+  });
+  expect(crux.apiFormat).toBe("openai");
+  expect(crux.isUserSelectable).toBe(true);
+  expect(crux.supportsVision).toBe(true);
+  expect(crux.supportsThinking).toBe(true);
+  expect(crux.supportedReasoningEfforts).toEqual(["high"]);
+  expect(crux.contextWindow).toBe(1_048_576);
+  expect(crux.maxOutput).toBe(131_072);
 });

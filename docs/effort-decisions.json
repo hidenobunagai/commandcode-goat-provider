@@ -835,5 +835,12 @@
     "efforts": [],
     "source": "Reasoning model whose effort is fixed at max, so no picker (one rung is no choice). OpenRouter stealth/tinsel-alpha live metadata (2026-12-06): reasoning mandatory, supported_efforts ['max'], default_effort 'max'; input text, image, video, file and audio; 1,048,576 ctx. commandcode.ai/models/tinsel-alpha-free: Reasons before answering, Text input, Image input, Text output (vision on); free while the stealth preview lasts; released 2026-12-04; protocol openai (/chat/completions, /responses). Same shape as amazon/ergo-1.0 (kept out of EFFORTS_MAP). Probe not run 2026-12-06: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-12-06"
+  },
+  "stealth/crux-alpha:free": {
+    "efforts": [
+      "high"
+    ],
+    "source": "Maker is anonymous (stealth preview), so no vendor API docs exist (no OpenRouter or pi-ai entry, stealthmodels.com has no page). commandcode.ai/models/crux-alpha-free model data (2026-12-09): reasoning=true, vision=true, reasoningEfforts ['off','high'], free ($0) while the stealth preview lasts, 400 requests/day, 1,048,576 ctx, released 2026-12-07; docs/resources/pricing-limits: 'reasoning model in early access with a 1M token context'. Gateway rungs: only high is reachable (off is the thinking-off switch, not a rung), same shape as mistral/mistral-large-4. protocol openai (/chat/completions only). Probe not run 2026-12-09: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-09"
   }
 }

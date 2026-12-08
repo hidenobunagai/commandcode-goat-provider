@@ -1,5 +1,13 @@
 # Change Log
 
+## [0.1.67] - 2026-12-09
+
+### Added
+
+- **`stealth/crux-alpha:free` added to catalog** (113 models) — now served by the live API:
+  - `stealth/crux-alpha:free` ("Crux Alpha", 1,048,576 ctx, 131,072 max output, free stealth preview, openai protocol, vision on, `high` effort) — a stealth reasoning model in early access with a 1M token context and image input. commandcode.ai lists its reasoning efforts as `off` and `high`, so `high` is the only selectable rung (same shape as Mistral Large 4); its maker is anonymous, so there are no vendor docs to cross-check.
+- The gateway effort probe was not run for this model in this release (no API key on the run host); the decision in `docs/effort-decisions.json` rests on commandcode.ai model metadata.
+
 ## [0.1.66] - 2026-12-08
 
 ### Fixed
