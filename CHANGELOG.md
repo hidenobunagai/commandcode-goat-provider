@@ -1,5 +1,21 @@
 # Change Log
 
+## [0.1.68] - 2026-12-10
+
+### Added
+
+- **`meta/muse-ember-1.1`, `meta/muse-ember-1.1:free` and `subquadratic/subq-savant-1.4:free` added to catalog** (115 models) — all three are now served by the live API; commandcode.ai shows Reasons, Text input and Image input badges for each:
+  - `meta/muse-ember-1.1` and `meta/muse-ember-1.1:free` ("Muse Ember 1.1", 1,048,576 ctx, 131,072 max output, Go and above, openai protocol, vision on, `low,medium,high,xhigh,max` efforts) — Meta's lightweight execution model, the successor to Muse Ember. The Meta API accepts `reasoning_effort` minimal..max (default max) and rejects `none`; `minimal` has no gateway rung, so the ladder matches Muse Ember. The free variant is a promotion that runs until 2026-12-15.
+  - `subquadratic/subq-savant-1.4:free` ("SubQ Savant 1.4", 4,194,304 ctx, 131,072 max output, openai protocol, vision on, `low,high,max` efforts) — the free-promo id of SubQ Savant 1.4 (free until 2026-12-13), with the same ladder as the paid id.
+
+### Removed
+
+- **`stealth/tinsel-alpha:free` removed from catalog** (no longer served by the live API).
+
+### Notes
+
+- The gateway effort probe was not run in this release (no API key on the run host); the decisions in `docs/effort-decisions.json` rest on the vendor docs, OpenRouter metadata and commandcode.ai model data.
+
 ## [0.1.67] - 2026-12-09
 
 ### Added

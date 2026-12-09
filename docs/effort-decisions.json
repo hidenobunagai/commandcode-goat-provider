@@ -842,5 +842,36 @@
     ],
     "source": "Maker is anonymous (stealth preview), so no vendor API docs exist (no OpenRouter or pi-ai entry, stealthmodels.com has no page). commandcode.ai/models/crux-alpha-free model data (2026-12-09): reasoning=true, vision=true, reasoningEfforts ['off','high'], free ($0) while the stealth preview lasts, 400 requests/day, 1,048,576 ctx, released 2026-12-07; docs/resources/pricing-limits: 'reasoning model in early access with a 1M token context'. Gateway rungs: only high is reachable (off is the thinking-off switch, not a rung), same shape as mistral/mistral-large-4. protocol openai (/chat/completions only). Probe not run 2026-12-09: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-12-09"
+  },
+  "meta/muse-ember-1.1": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "Meta Model API (dev.meta.ai docs not reachable from this run host; Meta API reasoning docs via web search 2026-12-10): muse-ember-1.1 reasoning_effort minimal|low|medium|high|xhigh|max, default max, 'none' unsupported (HTTP 400) so reasoning cannot be disabled; minimal has no gateway rung. OpenRouter live metadata meta/muse-ember-1.1:free (2026-12-10): reasoning mandatory, supported_efforts max/xhigh/high/medium/low/minimal, default max; input text, image, video, file, audio. commandcode.ai/models/muse-ember-1-1 ($0.07/M in, $0.35/M out, 1.05M ctx): Reasons before answering, Text input, Image input (vision on); Go and above; released 2026-12-08; protocol openai. Same ladder as meta/muse-ember (low..max). Probe not run 2026-12-10: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-10"
+  },
+  "meta/muse-ember-1.1:free": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "Meta Model API (dev.meta.ai docs not reachable from this run host; Meta API reasoning docs via web search 2026-12-10): muse-ember-1.1 reasoning_effort minimal|low|medium|high|xhigh|max, default max, 'none' unsupported (HTTP 400) so reasoning cannot be disabled; minimal has no gateway rung. OpenRouter live metadata meta/muse-ember-1.1:free (2026-12-10): reasoning mandatory, supported_efforts max/xhigh/high/medium/low/minimal, default max; input text, image, video, file, audio. commandcode.ai/models/muse-ember-1-1-free (free until 2026-12-15; same model as meta/muse-ember-1.1): Reasons before answering, Text input, Image input (vision on); Go and above; released 2026-12-08; protocol openai. Same ladder as meta/muse-ember (low..max). Probe not run 2026-12-10: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-10"
+  },
+  "subquadratic/subq-savant-1.4:free": {
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "source": "Free-promo id of subquadratic/subq-savant-1.4 (commandcode.ai/models/subq-savant-1-4-free: same model, $0.00 until 00:00 UTC 2026-12-13, 4.19M ctx, released 2026-12-07; Reasons before answering, Text input, Image input badges), so the vendor decision applies unchanged: SubQ API docs (docs.subq.ai/endpoints/chat-completions-api) reasoning_effort low, high (default) or max, reasoning cannot be turned off; gateway rungs low, high, max mapped 1:1 (see subquadratic/subq-savant-1.4). Probe not run 2026-12-10: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-10"
   }
 }

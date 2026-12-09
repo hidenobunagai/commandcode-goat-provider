@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(113);
+  expect(FALLBACK_MODELS.length).toBe(115);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -586,19 +586,8 @@ test("includes the 2026-12-04 new models with curated capabilities", () => {
   expect(subq.supportsThinking).toBe(true);
   expect(subq.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   expect(subq.contextWindow).toBe(4_194_304);
-  // Tinsel Alpha (free stealth): vision on, reasoning is mandatory and fixed at max, so no effort picker
-  const tinsel = inferModelInfo({
-    id: "stealth/tinsel-alpha:free",
-    name: "Tinsel Alpha",
-    context_length: 1_048_576,
-  });
-  expect(tinsel.apiFormat).toBe("openai");
-  expect(tinsel.isUserSelectable).toBe(true);
-  expect(tinsel.supportsVision).toBe(true);
-  expect(tinsel.supportsThinking).toBe(false);
-  expect(tinsel.supportedReasoningEfforts).toBeUndefined();
-  expect(tinsel.contextWindow).toBe(1_048_576);
-  expect(tinsel.maxOutput).toBe(131_072);
+  // Tinsel Alpha was removed from the live API on 2026-12-10, so it is no longer in the static catalog
+  expect(FALLBACK_MODELS.some((model) => model.id === "stealth/tinsel-alpha:free")).toBe(false);
 
   // Crux Alpha (free stealth): vision on, reasoning with a single `high` rung (off | high)
   const crux = inferModelInfo({
@@ -613,4 +602,32 @@ test("includes the 2026-12-04 new models with curated capabilities", () => {
   expect(crux.supportedReasoningEfforts).toEqual(["high"]);
   expect(crux.contextWindow).toBe(1_048_576);
   expect(crux.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-10 new models with curated capabilities", () => {
+  // Muse Ember 1.1 (paid and free): vision on, Meta API accepts reasoning_effort minimal..max (none rejected), minimal has no gateway rung
+  for (const id of ["meta/muse-ember-1.1", "meta/muse-ember-1.1:free"]) {
+    const ember = inferModelInfo({ id, name: "Muse Ember 1.1", context_length: 1_048_576 });
+    expect(ember.apiFormat).toBe("openai");
+    expect(ember.isUserSelectable).toBe(true);
+    expect(ember.supportsVision).toBe(true);
+    expect(ember.supportsThinking).toBe(true);
+    expect(ember.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+    expect(ember.contextWindow).toBe(1_048_576);
+    expect(ember.maxOutput).toBe(131_072);
+  }
+
+  // SubQ Savant 1.4 (free): same model as the paid id, so the same low/high/max ladder and vision
+  const subqFree = inferModelInfo({
+    id: "subquadratic/subq-savant-1.4:free",
+    name: "SubQ Savant 1.4",
+    context_length: 4_194_304,
+  });
+  expect(subqFree.apiFormat).toBe("openai");
+  expect(subqFree.isUserSelectable).toBe(true);
+  expect(subqFree.supportsVision).toBe(true);
+  expect(subqFree.supportsThinking).toBe(true);
+  expect(subqFree.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  expect(subqFree.contextWindow).toBe(4_194_304);
+  expect(subqFree.maxOutput).toBe(131_072);
 });

@@ -113,7 +113,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `thinkingmachines/inkling-2-small`       | Inkling 2 Small                   | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high,max`)       | ✓      |
 | `reflection/beam-contributor:free`       | Beam 1.0 Contributor              | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✗      |
 | `subquadratic/subq-savant-1.4`           | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
-| `stealth/tinsel-alpha:free`              | Tinsel Alpha                      | 1,048,576      | 131,072    | OpenAI        | -                               | ✓      |
+| `subquadratic/subq-savant-1.4:free`      | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `stealth/crux-alpha:free`                | Crux Alpha                        | 1,048,576      | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `mistral/mistral-large-4`                | Mistral Large 4                   | 524,288        | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
@@ -124,6 +124,8 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `nvidia/nemotron-3.5-super-vl`           | Nemotron 3.5 Super VL             | 262,144        | 131,072    | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `meta/muse-spark-open`                   | Muse Spark Open                   | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `meta/muse-ember`                        | Muse Ember                        | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
+| `meta/muse-ember-1.1`                    | Muse Ember 1.1                    | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
+| `meta/muse-ember-1.1:free`               | Muse Ember 1.1                    | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `inclusionai/ling-3.1-flash-1019`        | Ling 3.1 Flash 1019               | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high`)           | ✗      |
 | `minimax/minimax-m3.1-flash`             | MiniMax M3.1 Flash                | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `ornith/ornith-1.5-122b`                 | Ornith 1.5 122B                   | 262,144        | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✗      |
