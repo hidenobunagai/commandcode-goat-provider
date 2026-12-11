@@ -56,3 +56,15 @@ reason = "Transitive dev dependency via minimatch 10.2.6 (@vscode/vsce and its g
 [[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 reason = "Transitive dev dependency via glob 13.0.6 (@vscode/vsce, packaging tooling) and glob 7.2.3 (jest, test tooling), not shipped in the extension; fix requires major 14.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+reason = "Transitive dev dependency from @vscode/vsce via cheerio -> cheerio-select / css-select -> css-what 6.2.2 (packaging tooling only, not shipped in the extension); fix requires major 8.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+reason = "Transitive dev dependency from @vscode/vsce via cheerio -> cheerio-select / css-select -> css-what 6.2.2 (packaging tooling only, not shipped in the extension); fix requires major 8.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+reason = "Transitive dev dependency from @vscode/vsce via cheerio -> cheerio-select / css-select -> css-what 6.2.2 (packaging tooling only, not shipped in the extension); fix requires major 8.x bump"
