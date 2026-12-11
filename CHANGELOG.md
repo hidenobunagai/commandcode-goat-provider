@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.69] - 2026-12-12
+
+### Added
+
+- **`gpt-6.3-astra` added to catalog** (116 models) — OpenAI's GPT-6.3 Astra, released 2026-12-11 and now served by the live API:
+  - `gpt-6.3-astra` ("GPT-6.3 Astra", 1,050,000 ctx, 131,072 max output, Max tier, openai protocol, vision on, `low,medium,high,xhigh,max` efforts) — OpenAI's flagship reasoning model for complex coding, visual design and research. OpenAI's model page and reasoning guide document `low`, `medium`, `high`, `xhigh`, and `max` reasoning efforts (matching sibling GPT-6.2 Astra and GPT-6 Astra), text/image/audio input, and 128K max output; commandcode.ai shows Reasons before answering, Text input and Image input badges.
+
+### Notes
+
+- The gateway effort probe was not run in this release (no API key on the run host); the decision in `docs/effort-decisions.json` rests on OpenAI's API documentation, OpenRouter metadata and commandcode.ai model data.
+
 ## [0.1.68] - 2026-12-10
 
 ### Added

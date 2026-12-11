@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(115);
+  expect(FALLBACK_MODELS.length).toBe(116);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -630,4 +630,20 @@ test("includes the 2026-12-10 new models with curated capabilities", () => {
   expect(subqFree.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   expect(subqFree.contextWindow).toBe(4_194_304);
   expect(subqFree.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-12 new model with curated capabilities", () => {
+  // GPT-6.3 Astra: openai protocol, vision on, full five-rung ladder per OpenAI docs (low..max)
+  const astra = inferModelInfo({
+    id: "gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    context_length: 1_050_000,
+  });
+  expect(astra.apiFormat).toBe("openai");
+  expect(astra.isUserSelectable).toBe(true);
+  expect(astra.supportsVision).toBe(true);
+  expect(astra.supportsThinking).toBe(true);
+  expect(astra.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+  expect(astra.contextWindow).toBe(1_050_000);
+  expect(astra.maxOutput).toBe(131_072);
 });

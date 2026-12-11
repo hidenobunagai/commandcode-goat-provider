@@ -873,5 +873,16 @@
     ],
     "source": "Free-promo id of subquadratic/subq-savant-1.4 (commandcode.ai/models/subq-savant-1-4-free: same model, $0.00 until 00:00 UTC 2026-12-13, 4.19M ctx, released 2026-12-07; Reasons before answering, Text input, Image input badges), so the vendor decision applies unchanged: SubQ API docs (docs.subq.ai/endpoints/chat-completions-api) reasoning_effort low, high (default) or max, reasoning cannot be turned off; gateway rungs low, high, max mapped 1:1 (see subquadratic/subq-savant-1.4). Probe not run 2026-12-10: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-12-10"
+  },
+  "gpt-6.3-astra": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "OpenAI model docs (developers.openai.com/api/docs/models/gpt-6.3-astra) and reasoning guide (developers.openai.com/api/docs/guides/reasoning): GPT-6.3 Astra supports reasoning effort low, medium, high, xhigh, and max (reasoning.effort in Responses API / reasoning_effort in Chat Completions; omit reasoning effort only when using persistent reasoning); input modalities text, image, audio; 1,050,000 context window; 128,000 max output tokens. OpenRouter live metadata (openai/gpt-6.3-astra, 2026-12-12): reasoning and reasoning_effort supported, input text+image+file+audio, 1,050,000 ctx, 128,000 max_completion_tokens. commandcode.ai/models/gpt-6-3-astra: Reasons before answering, Text input, Image input, Text output badges; Max and up; released 2026-12-11; protocol openai (/chat/completions, /responses). Same five-rung ladder as sibling gpt-6.2-astra and gpt-6-astra. Probe not run 2026-12-12: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-12"
   }
 }
