@@ -214,6 +214,64 @@ describe("fetchWithRetry", () => {
     expect(delays[0]).toBeLessThanOrEqual(12_500);
   });
 
+  it("returns the last retryable response after exhausting retries instead of a bare HTTP error", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const last = {
+      ok: false,
+      status: 503,
+      statusText: "Service Unavailable",
+      headers: new Headers(),
+      text: async () => "upstream unavailable",
+    } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: new Headers(),
+      } as any)
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: new Headers(),
+      } as any)
+      .mockResolvedValueOnce(last);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toBe(last);
+    expect(fetch).toHaveBeenCalledTimes(3);
+    // The caller can still read the final body for its error detail.
+    await expect(result.text()).resolves.toBe("upstream unavailable");
+  });
+
+  it("cancels intermediate retryable response bodies but leaves the final one readable", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const cancelFirst = jest.fn().mockResolvedValue(undefined);
+    const cancelSecond = jest.fn().mockResolvedValue(undefined);
+    const cancelFinal = jest.fn().mockResolvedValue(undefined);
+    const makeResponse = (cancel: jest.Mock) =>
+      ({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: new Headers(),
+        body: { cancel },
+      }) as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce(makeResponse(cancelFirst))
+      .mockResolvedValueOnce(makeResponse(cancelSecond))
+      .mockResolvedValueOnce(makeResponse(cancelFinal));
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result.status).toBe(429);
+    expect(cancelFirst).toHaveBeenCalledTimes(1);
+    expect(cancelSecond).toHaveBeenCalledTimes(1);
+    expect(cancelFinal).not.toHaveBeenCalled();
+  });
+
   it("rejects streamChatCompletion with clear message when Retry-After exceeds limit", async () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,
@@ -455,7 +513,7 @@ describe("streamChatCompletion", () => {
     await expect(gen.next()).rejects.toThrow("Command Code GOAT API authentication failed (401)");
   });
 
-  it("retries on 429 and eventually throws after exhausting retries", async () => {
+  it("retries on 429 and eventually surfaces the normalised rate-limit error after exhausting retries", async () => {
     const originalSetTimeout = global.setTimeout;
     global.setTimeout = ((cb: (...args: unknown[]) => void, ms?: number, ...args: unknown[]) => {
       if (typeof ms === "number" && ms >= 10000) {
@@ -478,8 +536,17 @@ describe("streamChatCompletion", () => {
         messages: [],
         stream: true,
       });
-      await expect(gen.next()).rejects.toThrow("HTTP 429");
-      expect(fetch).toHaveBeenCalledTimes(5);
+      // Exhausted retries return the last response, so the caller runs it
+      // through throwApiError instead of surfacing a bare "HTTP 429".
+      await expect(gen.next()).rejects.toThrow("rate limit reached (429)");
+      await expect(
+        streamChatCompletion("key", {
+          model: "deepseek/deepseek-v4-flash",
+          messages: [],
+          stream: true,
+        }).next(),
+      ).rejects.toThrow("Rate limited");
+      expect(fetch).toHaveBeenCalledTimes(10);
     } finally {
       global.setTimeout = originalSetTimeout;
     }

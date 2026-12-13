@@ -99,6 +99,7 @@ export async function fetchWithRetry(
   retries = 3,
 ): Promise<Response> {
   let lastError: Error | undefined;
+  let lastResponse: Response | undefined;
   for (let i = 0; i < retries; i++) {
     try {
       const response = await fetch(url, init);
@@ -113,8 +114,26 @@ export async function fetchWithRetry(
         );
         return response;
       }
-      lastError = new Error(`HTTP ${response.status} ${response.statusText}`);
+      // Remember the response instead of synthesising a bare `HTTP <status>`
+      // error: when the retries run out, the caller must receive this
+      // response so it can read the error body and surface the normalised,
+      // status-specific guidance from throwApiError (rate-limit, ZDR and
+      // authentication guidance, plus the server's own detail). Throwing a
+      // generic error here discarded all of that, and was inconsistent
+      // with the non-retryable and Retry-After-too-long paths above, which
+      // both return the response.
+      lastResponse = response;
       if (i < retries - 1) {
+        // Discard the intermediate body before the next attempt so the
+        // underlying connection can be reused instead of being held open
+        // by an unread error body. The final attempt's body is left intact
+        // for the caller to read.
+        try {
+          await response.body?.cancel();
+        } catch {
+          // Best effort only: a body that cannot be cancelled must not
+          // mask the retry itself.
+        }
         const delay = calculateRetryDelay(i, retryAfter);
         debugLog(
           "fetchWithRetry",
@@ -136,6 +155,9 @@ export async function fetchWithRetry(
         await sleep(delay, (init.signal as AbortSignal | undefined) ?? undefined);
       }
     }
+  }
+  if (lastResponse) {
+    return lastResponse;
   }
   throw lastError ?? new Error("Network request failed after retries");
 }
