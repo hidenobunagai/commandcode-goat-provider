@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.70] - 2026-12-13
+
+### Fixed
+
+- **Exhausted retries now surface the normalised API error instead of a bare `HTTP <status>`** — `fetchWithRetry` previously threw a synthetic `HTTP 429` / `HTTP 503` error when the retry budget ran out on a retryable status, discarding the server's error body, so the caller never ran the response through `throwApiError` and the user lost the status-specific guidance (rate-limit retry timing, ZDR and authentication guidance) and the server's own detail. The last retryable response is now returned — consistent with the non-retryable and `Retry-After`-too-long paths — and intermediate retryable response bodies are cancelled before the next attempt so the underlying connection can be reused, while the final response body stays readable for the caller.
+
 ## [0.1.69] - 2026-12-12
 
 ### Added
