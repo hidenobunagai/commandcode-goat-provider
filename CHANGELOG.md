@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.71] - 2026-12-14
+
+### Removed
+
+- **`subquadratic/subq-savant-1.4:free` removed from catalog** (115 models) — the free promotional period ended on 2026-12-13 and the live Command Code API no longer serves `subquadratic/subq-savant-1.4:free`, so the dead id is dropped from `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts`. The paid id `subquadratic/subq-savant-1.4` remains unchanged.
+
 ## [0.1.70] - 2026-12-13
 
 ### Fixed

@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(116);
+  expect(FALLBACK_MODELS.length).toBe(115);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -617,19 +617,10 @@ test("includes the 2026-12-10 new models with curated capabilities", () => {
     expect(ember.maxOutput).toBe(131_072);
   }
 
-  // SubQ Savant 1.4 (free): same model as the paid id, so the same low/high/max ladder and vision
-  const subqFree = inferModelInfo({
-    id: "subquadratic/subq-savant-1.4:free",
-    name: "SubQ Savant 1.4",
-    context_length: 4_194_304,
-  });
-  expect(subqFree.apiFormat).toBe("openai");
-  expect(subqFree.isUserSelectable).toBe(true);
-  expect(subqFree.supportsVision).toBe(true);
-  expect(subqFree.supportsThinking).toBe(true);
-  expect(subqFree.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
-  expect(subqFree.contextWindow).toBe(4_194_304);
-  expect(subqFree.maxOutput).toBe(131_072);
+  // SubQ Savant 1.4 (free) was removed from the live API on 2026-12-14 (promo ended 2026-12-13), so it is no longer in the static catalog
+  expect(FALLBACK_MODELS.some((model) => model.id === "subquadratic/subq-savant-1.4:free")).toBe(
+    false,
+  );
 });
 
 test("includes the 2026-12-12 new model with curated capabilities", () => {
