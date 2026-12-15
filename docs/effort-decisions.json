@@ -871,8 +871,8 @@
       "high",
       "max"
     ],
-    "source": "Free-promo id of subquadratic/subq-savant-1.4 (commandcode.ai/models/subq-savant-1-4-free: same model, $0.00 until 00:00 UTC 2026-12-13, 4.19M ctx, released 2026-12-07; Reasons before answering, Text input, Image input badges), so the vendor decision applies unchanged: SubQ API docs (docs.subq.ai/endpoints/chat-completions-api) reasoning_effort low, high (default) or max, reasoning cannot be turned off; gateway rungs low, high, max mapped 1:1 (see subquadratic/subq-savant-1.4). Probe not run 2026-12-10: COMMANDCODE_API_KEY unavailable to this run.",
-    "decided": "2026-12-10"
+    "source": "Free-promo id of subquadratic/subq-savant-1.4 (re-verified 2026-12-16 on commandcode.ai/models/subq-savant-1-4-free after promo returned: $0.00 until 00:00 PST 2026-12-17 / 2026-12-17T08:00:00Z, 4,194,304 ctx, Go and above, released 2026-12-07; reasoning=true, vision=true, reasoningEfforts ['low','high','max'], Reasons before answering / Text input / Image input / Text output badges; protocol openai /chat/completions). Vendor decision applies unchanged: SubQ API docs (docs.subq.ai/endpoints/chat-completions-api) reasoning_effort low, high (default) or max, reasoning cannot be turned off; gateway rungs low, high, max mapped 1:1 (see subquadratic/subq-savant-1.4). Probe not run 2026-12-16: COMMANDCODE_API_KEY unavailable to this run.",
+    "decided": "2026-12-16"
   },
   "gpt-6.3-astra": {
     "efforts": [

@@ -1,5 +1,19 @@
 # Change Log
 
+## [0.1.72] - 2026-12-16
+
+### Added
+
+- **`subquadratic/subq-savant-1.4:free` restored to catalog** (115 models) — the free promotional period for SubQ Savant 1.4 returned on Command Code (free until 00:00 PST on 2026-12-17) and the live API serves `subquadratic/subq-savant-1.4:free` again ("SubQ Savant 1.4", 4,194,304 ctx, 131,072 max output, Go and above, openai protocol, vision on, `low,high,max` efforts — identical capabilities and ladder to the paid `subquadratic/subq-savant-1.4` entry).
+
+### Removed
+
+- **`meta/muse-ember-1.1:free` removed from catalog** — the free promotional period ended on 2026-12-15 and the live Command Code API no longer serves `meta/muse-ember-1.1:free`, so the dead id is dropped from `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts`. The paid id `meta/muse-ember-1.1` remains unchanged.
+
+### Notes
+
+- The gateway effort probe was not run in this release (no API key on the run host); the `subquadratic/subq-savant-1.4:free` decision in `docs/effort-decisions.json` rests on SubQ's API documentation and commandcode.ai's live model metadata (`reasoningEfforts: ["low", "high", "max"]`).
+
 ## [0.1.71] - 2026-12-14
 
 ### Removed

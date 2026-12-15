@@ -605,22 +605,36 @@ test("includes the 2026-12-04 new models with curated capabilities", () => {
 });
 
 test("includes the 2026-12-10 new models with curated capabilities", () => {
-  // Muse Ember 1.1 (paid and free): vision on, Meta API accepts reasoning_effort minimal..max (none rejected), minimal has no gateway rung
-  for (const id of ["meta/muse-ember-1.1", "meta/muse-ember-1.1:free"]) {
-    const ember = inferModelInfo({ id, name: "Muse Ember 1.1", context_length: 1_048_576 });
-    expect(ember.apiFormat).toBe("openai");
-    expect(ember.isUserSelectable).toBe(true);
-    expect(ember.supportsVision).toBe(true);
-    expect(ember.supportsThinking).toBe(true);
-    expect(ember.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
-    expect(ember.contextWindow).toBe(1_048_576);
-    expect(ember.maxOutput).toBe(131_072);
-  }
+  // Muse Ember 1.1 (paid): vision on, Meta API accepts reasoning_effort minimal..max (none rejected), minimal has no gateway rung
+  const ember = inferModelInfo({
+    id: "meta/muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    context_length: 1_048_576,
+  });
+  expect(ember.apiFormat).toBe("openai");
+  expect(ember.isUserSelectable).toBe(true);
+  expect(ember.supportsVision).toBe(true);
+  expect(ember.supportsThinking).toBe(true);
+  expect(ember.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+  expect(ember.contextWindow).toBe(1_048_576);
+  expect(ember.maxOutput).toBe(131_072);
 
-  // SubQ Savant 1.4 (free) was removed from the live API on 2026-12-14 (promo ended 2026-12-13), so it is no longer in the static catalog
-  expect(FALLBACK_MODELS.some((model) => model.id === "subquadratic/subq-savant-1.4:free")).toBe(
-    false,
-  );
+  // Muse Ember 1.1 (free) was removed from the live API on 2026-12-16 (promo ended 2026-12-15), so it is no longer in the static catalog
+  expect(FALLBACK_MODELS.some((model) => model.id === "meta/muse-ember-1.1:free")).toBe(false);
+
+  // SubQ Savant 1.4 (free) returned to the live API on 2026-12-16 (free promo until 2026-12-17): same model as paid id (low/high/max ladder and vision)
+  const subqFree = inferModelInfo({
+    id: "subquadratic/subq-savant-1.4:free",
+    name: "SubQ Savant 1.4",
+    context_length: 4_194_304,
+  });
+  expect(subqFree.apiFormat).toBe("openai");
+  expect(subqFree.isUserSelectable).toBe(true);
+  expect(subqFree.supportsVision).toBe(true);
+  expect(subqFree.supportsThinking).toBe(true);
+  expect(subqFree.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  expect(subqFree.contextWindow).toBe(4_194_304);
+  expect(subqFree.maxOutput).toBe(131_072);
 });
 
 test("includes the 2026-12-12 new model with curated capabilities", () => {

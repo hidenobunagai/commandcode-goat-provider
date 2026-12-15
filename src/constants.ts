@@ -147,6 +147,7 @@ const OFFICIAL_MODELS: Array<[string, string, number]> = [
   ["thinkingmachines/inkling-2-small", "Inkling 2 Small", 1000000],
   ["reflection/beam-contributor:free", "Beam 1.0 Contributor", 1048576],
   ["subquadratic/subq-savant-1.4", "SubQ Savant 1.4", 4194304],
+  ["subquadratic/subq-savant-1.4:free", "SubQ Savant 1.4", 4194304],
   ["stealth/crux-alpha:free", "Crux Alpha", 1048576],
   ["minimax/minimax-m3.1-flash", "MiniMax M3.1 Flash", 1000000],
   ["MiniMaxAI/MiniMax-M3", "MiniMax M3", 1000000],
@@ -158,7 +159,6 @@ const OFFICIAL_MODELS: Array<[string, string, number]> = [
   ["meta/muse-spark-open", "Muse Spark Open", 1048576],
   ["meta/muse-ember", "Muse Ember", 1048576],
   ["meta/muse-ember-1.1", "Muse Ember 1.1", 1048576],
-  ["meta/muse-ember-1.1:free", "Muse Ember 1.1", 1048576],
   ["stepfun/Step-3.7-Flash", "Step 3.7 Flash", 256000],
   ["stepfun/Step-5", "Step 5", 1000000],
   ["tencent/hy4-flash", "Tencent Hy4 Flash", 1024000],
@@ -258,6 +258,7 @@ const VISION_SET = new Set([
   "minimax/minimax-m4",
   "thinkingmachines/inkling-2-small",
   "subquadratic/subq-savant-1.4",
+  "subquadratic/subq-savant-1.4:free",
   "stealth/crux-alpha:free",
   "minimax/minimax-m3.1-flash",
   "MiniMaxAI/MiniMax-M3",
@@ -321,7 +322,6 @@ const VISION_SET = new Set([
   "meta/muse-spark-open",
   "meta/muse-ember",
   "meta/muse-ember-1.1",
-  "meta/muse-ember-1.1:free",
 ]);
 const EFFORTS_MAP = new Map<string, ReasoningEffort[]>([
   ["gpt-5.6-luna", ["low", "medium", "high", "xhigh", "max"]],
@@ -382,6 +382,7 @@ const EFFORTS_MAP = new Map<string, ReasoningEffort[]>([
   ["minimax/minimax-m4", ["low", "medium", "high", "xhigh", "max"]],
   ["reflection/beam-contributor:free", ["low", "medium", "high", "xhigh", "max"]],
   ["subquadratic/subq-savant-1.4", ["low", "high", "max"]],
+  ["subquadratic/subq-savant-1.4:free", ["low", "high", "max"]],
   ["nvidia/nemotron-3-ultra-550b-a55b", ["medium", "high"]],
   ["zai-org/GLM-5.2-Fast", ["high", "max"]],
   ["deepseek/deepseek-v4-flash-vision-exp", ["low", "high", "max"]],
@@ -438,7 +439,6 @@ const EFFORTS_MAP = new Map<string, ReasoningEffort[]>([
   ["meta/muse-spark-open", ["low", "medium", "high", "xhigh"]],
   ["meta/muse-ember", ["low", "medium", "high", "xhigh", "max"]],
   ["meta/muse-ember-1.1", ["low", "medium", "high", "xhigh", "max"]],
-  ["meta/muse-ember-1.1:free", ["low", "medium", "high", "xhigh", "max"]],
   ["inclusionai/ling-3.1-flash-1019", ["low", "medium", "high"]],
   ["ornith/ornith-1.5-122b", ["low", "medium", "high", "xhigh", "max"]],
 ]);
@@ -477,6 +477,7 @@ const PROTOCOL_MAP = new Map<string, "openai" | "anthropic">([
   ["thinkingmachines/inkling-2-small", "openai"],
   ["reflection/beam-contributor:free", "openai"],
   ["subquadratic/subq-savant-1.4", "openai"],
+  ["subquadratic/subq-savant-1.4:free", "openai"],
   ["stealth/crux-alpha:free", "openai"],
   ["minimax/minimax-m3.1-flash", "openai"],
   ["MiniMaxAI/MiniMax-M3", "openai"],
@@ -556,7 +557,6 @@ const PROTOCOL_MAP = new Map<string, "openai" | "anthropic">([
   ["meta/muse-spark-open", "openai"],
   ["meta/muse-ember", "openai"],
   ["meta/muse-ember-1.1", "openai"],
-  ["meta/muse-ember-1.1:free", "openai"],
   ["ornith/ornith-1.5-122b", "openai"],
 ]);
 const vision = (id: string) => VISION_SET.has(id);
