@@ -46,9 +46,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `MiniMaxAI/MiniMax-M3`                   | MiniMax M3                        | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `xai/grok-4.5`                           | Grok 4.5                          | 500K           | 65,536     | OpenAI        | low, medium, high, xhigh        | Yes    |
 | `meta/muse-spark-1.3`                    | Muse Spark 1.3                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | Yes    |
-| `meta/muse-spark-1.3-contributor`        | Muse Spark 1.3 Contributor        | 1,048,576      | 131,072    | Responses     | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `meta/muse-spark-1.2`                    | Muse Spark 1.2                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | Yes    |
-| `meta/muse-spark-1.2-contributor`        | Muse Spark 1.2 Contributor        | 1,048,576      | 131,072    | Responses     | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `stepfun/Step-3.7-Flash`                 | Step 3.7 Flash                    | 256K           | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | Yes    |
 | `stepfun/Step-5`                         | Step 5                            | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | Yes    |
 | `tencent/hy4-flash`                      | Tencent Hy4 Flash                 | 1,024,000      | 131,072    | OpenAI        | ✓ (`low,high`)                  | Yes    |
@@ -114,7 +112,6 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `thinkingmachines/inkling-2-small`       | Inkling 2 Small                   | 1,000,000      | 131,072    | OpenAI        | ✓ (`low,medium,high,max`)       | ✓      |
 | `reflection/beam-contributor:free`       | Beam 1.0 Contributor              | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✗      |
 | `subquadratic/subq-savant-1.4`           | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
-| `subquadratic/subq-savant-1.4:free`      | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `stealth/crux-alpha:free`                | Crux Alpha                        | 1,048,576      | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `mistral/mistral-large-4`                | Mistral Large 4                   | 524,288        | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |

@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.73] - 2026-12-18
+
+### Removed
+
+- **`subquadratic/subq-savant-1.4:free`, `meta/muse-spark-1.3-contributor` and `meta/muse-spark-1.2-contributor` removed from catalog** (112 models) — the live Command Code API no longer serves these three ids (the SubQ Savant 1.4 free promotion ended on 2026-12-17; the Muse Spark contributor-tier ids were withdrawn), so the dead ids are dropped from `OFFICIAL_MODELS`, `THINKING_MODEL_STATIC_SET`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts`. The paid ids `subquadratic/subq-savant-1.4`, `meta/muse-spark-1.3` and `meta/muse-spark-1.2` remain unchanged.
+
 ## [0.1.72] - 2026-12-16
 
 ### Added

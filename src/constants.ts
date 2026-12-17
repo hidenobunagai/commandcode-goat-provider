@@ -62,11 +62,7 @@ const REASONING_CONTENT_WORKAROUND_STATIC_SET = new Set([
  * consume part of the output budget on reasoning, so they get the same
  * minimum output budget floor as workaround models.
  */
-const THINKING_MODEL_STATIC_SET = new Set([
-  "gpt-5.6-luna",
-  "meta/muse-spark-1.2-contributor",
-  "meta/muse-spark-1.3-contributor",
-]);
+const THINKING_MODEL_STATIC_SET = new Set(["gpt-5.6-luna"]);
 
 /** Models that require the reasoning_content workaround */
 export const REASONING_CONTENT_WORKAROUND_MODELS = {
@@ -147,15 +143,12 @@ const OFFICIAL_MODELS: Array<[string, string, number]> = [
   ["thinkingmachines/inkling-2-small", "Inkling 2 Small", 1000000],
   ["reflection/beam-contributor:free", "Beam 1.0 Contributor", 1048576],
   ["subquadratic/subq-savant-1.4", "SubQ Savant 1.4", 4194304],
-  ["subquadratic/subq-savant-1.4:free", "SubQ Savant 1.4", 4194304],
   ["stealth/crux-alpha:free", "Crux Alpha", 1048576],
   ["minimax/minimax-m3.1-flash", "MiniMax M3.1 Flash", 1000000],
   ["MiniMaxAI/MiniMax-M3", "MiniMax M3", 1000000],
   ["xai/grok-4.5", "Grok 4.5", 500000],
   ["meta/muse-spark-1.3", "Muse Spark 1.3", 1048576],
-  ["meta/muse-spark-1.3-contributor", "Muse Spark 1.3 Contributor", 1048576],
   ["meta/muse-spark-1.2", "Muse Spark 1.2", 1048576],
-  ["meta/muse-spark-1.2-contributor", "Muse Spark 1.2 Contributor", 1048576],
   ["meta/muse-spark-open", "Muse Spark Open", 1048576],
   ["meta/muse-ember", "Muse Ember", 1048576],
   ["meta/muse-ember-1.1", "Muse Ember 1.1", 1048576],
@@ -258,15 +251,12 @@ const VISION_SET = new Set([
   "minimax/minimax-m4",
   "thinkingmachines/inkling-2-small",
   "subquadratic/subq-savant-1.4",
-  "subquadratic/subq-savant-1.4:free",
   "stealth/crux-alpha:free",
   "minimax/minimax-m3.1-flash",
   "MiniMaxAI/MiniMax-M3",
   "xai/grok-4.5",
   "meta/muse-spark-1.3",
-  "meta/muse-spark-1.3-contributor",
   "meta/muse-spark-1.2",
-  "meta/muse-spark-1.2-contributor",
   "stepfun/Step-3.7-Flash",
   "stepfun/Step-5",
   "Qwen/Qwen3.7-Flash",
@@ -382,7 +372,6 @@ const EFFORTS_MAP = new Map<string, ReasoningEffort[]>([
   ["minimax/minimax-m4", ["low", "medium", "high", "xhigh", "max"]],
   ["reflection/beam-contributor:free", ["low", "medium", "high", "xhigh", "max"]],
   ["subquadratic/subq-savant-1.4", ["low", "high", "max"]],
-  ["subquadratic/subq-savant-1.4:free", ["low", "high", "max"]],
   ["nvidia/nemotron-3-ultra-550b-a55b", ["medium", "high"]],
   ["zai-org/GLM-5.2-Fast", ["high", "max"]],
   ["deepseek/deepseek-v4-flash-vision-exp", ["low", "high", "max"]],
@@ -425,9 +414,7 @@ const EFFORTS_MAP = new Map<string, ReasoningEffort[]>([
   // indistinguishable from xhigh (t=0, 4 pairs: mean rt 1071 vs 1086).
   ["meta/muse-spark-1.1", ["low", "medium", "high", "xhigh", "max"]],
   ["meta/muse-spark-1.2", ["low", "medium", "high", "xhigh", "max"]],
-  ["meta/muse-spark-1.2-contributor", ["low", "medium", "high", "xhigh"]],
   ["meta/muse-spark-1.3", ["low", "medium", "high", "xhigh", "max"]],
-  ["meta/muse-spark-1.3-contributor", ["low", "medium", "high", "xhigh"]],
   ["claude-haiku-5-5", ["low", "medium", "high", "xhigh", "max"]],
   ["stealth/glyph-cluster:free", ["low", "medium", "high", "xhigh"]],
   ["stealth/crux-alpha:free", ["high"]],
@@ -477,15 +464,12 @@ const PROTOCOL_MAP = new Map<string, "openai" | "anthropic">([
   ["thinkingmachines/inkling-2-small", "openai"],
   ["reflection/beam-contributor:free", "openai"],
   ["subquadratic/subq-savant-1.4", "openai"],
-  ["subquadratic/subq-savant-1.4:free", "openai"],
   ["stealth/crux-alpha:free", "openai"],
   ["minimax/minimax-m3.1-flash", "openai"],
   ["MiniMaxAI/MiniMax-M3", "openai"],
   ["xai/grok-4.5", "openai"],
   ["meta/muse-spark-1.3", "openai"],
-  ["meta/muse-spark-1.3-contributor", "openai"],
   ["meta/muse-spark-1.2", "openai"],
-  ["meta/muse-spark-1.2-contributor", "openai"],
   ["stepfun/Step-3.7-Flash", "openai"],
   ["stepfun/Step-5", "openai"],
   ["tencent/hy4-flash", "openai"],
