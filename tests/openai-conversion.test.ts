@@ -177,6 +177,56 @@ describe("estimateMessagesTokens", () => {
       estimateTokens("Hello") + estimateTokens("world"),
     );
   });
+
+  it("counts tool call names and inputs", () => {
+    const input = { path: "src/api.ts" };
+    const messages = [
+      { content: [new vscode.LanguageModelToolCallPart("call_1", "read_file", input)] },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("read_file") + estimateTokens(JSON.stringify(input)),
+    );
+  });
+
+  it("counts tool result content", () => {
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart("file contents here"),
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(estimateTokens("file contents here"));
+  });
+
+  it("adds tool parts on top of text parts in the same conversation", () => {
+    const messages = [
+      { content: [new vscode.LanguageModelTextPart("Hello")] },
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart("world"),
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("Hello") + estimateTokens("world"),
+    );
+  });
+
+  it("does not throw on a circular tool call input", () => {
+    const input: Record<string, unknown> = { path: "src/api.ts" };
+    input.self = input;
+    const messages = [
+      { content: [new vscode.LanguageModelToolCallPart("call_1", "read_file", input)] },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBeGreaterThanOrEqual(
+      estimateTokens("read_file"),
+    );
+  });
 });
 
 describe("convertTools", () => {
