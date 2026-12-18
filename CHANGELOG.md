@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.75] - 2026-12-18
+
+### Fixed
+
+- **Token estimates now count tool calls and tool results** — `estimateMessagesTokens` previously counted only text (and text data) parts, so tool call parts (name + input) and tool result parts (content) contributed zero tokens even though they carry most of the context in agent mode (file contents, terminal output, call arguments). That undercount fed both VS Code's token accounting via `provideTokenCount` (which fell back to a flat 2 tokens per part for tool-only messages) and GOAT Auto's escalation to a larger-context model, so a tool-heavy conversation could be routed to a model whose window it did not actually fit in and fail later with an API token-limit error. Tool call inputs are serialised with a non-throwing fallback for circular values, and tool result text is reused from the existing conversion helpers. One pre-existing cast in `provider.ts` was also restructured into a form both Prettier and oxfmt accept (the two format gates disagreed on it, so any change to that file failed one of them); its semantics are unchanged.
+
 ## [0.1.74] - 2026-12-18
 
 ### Fixed
