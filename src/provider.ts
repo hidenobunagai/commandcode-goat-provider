@@ -457,8 +457,8 @@ export class CommandCodeChatModelProvider implements LanguageModelChatProvider {
       }
 
       const apiFormat = effectiveModelInfo.apiFormat;
-      const modelConfig = (options as unknown as Record<string, unknown>).modelConfiguration as
-        Record<string, unknown> | undefined;
+      const modelConfig = (options as unknown as { modelConfiguration?: Record<string, unknown> })
+        .modelConfiguration;
       const configuredEffort =
         typeof modelConfig?.reasoningEffort === "string"
           ? (modelConfig.reasoningEffort as string)
@@ -582,17 +582,16 @@ export class CommandCodeChatModelProvider implements LanguageModelChatProvider {
     if (typeof text === "string") {
       return Promise.resolve(estimateTokens(text));
     }
-    const textParts: string[] = [];
-    for (const part of text.content) {
-      const value = getTextPartValue(part as never);
-      if (value !== undefined) {
-        textParts.push(value);
-      }
-    }
-    if (textParts.length === 0) {
+    // Share the message estimator so tool calls and tool results are
+    // counted the same way here as in the request path; counting only
+    // text parts reported near-zero for tool-heavy agent messages.
+    const estimated = estimateMessagesTokens([text as never]);
+    if (estimated === 0) {
+      // No countable content (e.g. an image-only message): keep the
+      // historical per-part fallback.
       return Promise.resolve(2 * text.content.length);
     }
-    return Promise.resolve(estimateTokens(textParts.join(" ")));
+    return Promise.resolve(estimated);
   }
 
   private async ensureApiKey(options: unknown, silent: boolean): Promise<string | undefined> {

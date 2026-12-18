@@ -1,5 +1,11 @@
 import * as vscode from "vscode";
-import { getDataPartTextValue, getTextPartValue, type LegacyPart } from "./message-parts";
+import {
+  getDataPartTextValue,
+  getTextPartValue,
+  getToolCallInfo,
+  getToolResultEntries,
+  type LegacyPart,
+} from "./message-parts";
 
 /**
  * CJK and full-width characters.  Modern tokenizers typically encode these at
@@ -31,6 +37,15 @@ export function estimateTokens(text: string): number {
   return cjkCount + Math.ceil(otherCount / 2);
 }
 
+/** Serialise a tool-call input for estimation; never throws on circular values. */
+function stringifyForEstimate(value: unknown): string {
+  try {
+    return JSON.stringify(value) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+
 export function estimateMessagesTokens(
   messages: readonly { content: (vscode.LanguageModelInputPart | LegacyPart)[] }[],
 ): number {
@@ -41,6 +56,26 @@ export function estimateMessagesTokens(
       const textValue = getTextPartValue(part) ?? getDataPartTextValue(part);
       if (textValue !== undefined) {
         total += estimateTokens(textValue);
+        continue;
+      }
+
+      // Tool calls and tool results carry most of the context in agent
+      // mode (file contents, terminal output, call arguments), but they
+      // were previously counted as zero tokens.  That undercount feeds
+      // both VS Code's token accounting and GOAT Auto's escalation to a
+      // larger-context model, so a tool-heavy conversation could be sent
+      // to a model whose window it did not actually fit in.
+      const toolCall = getToolCallInfo(part);
+      if (toolCall) {
+        total += estimateTokens(toolCall.name ?? "");
+        if (toolCall.args !== undefined) {
+          total += estimateTokens(stringifyForEstimate(toolCall.args));
+        }
+        continue;
+      }
+
+      for (const entry of getToolResultEntries([part])) {
+        total += estimateTokens(entry.content);
       }
     }
   }

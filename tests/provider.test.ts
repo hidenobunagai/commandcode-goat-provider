@@ -706,5 +706,27 @@ describe("CommandCodeChatModelProvider", () => {
 
       expect(count).toBeGreaterThan(0);
     });
+
+    it("counts tool result content in a message, not just text parts", async () => {
+      const token = {
+        isCancellationRequested: false,
+        onCancellationRequested: jest.fn(() => ({ dispose: jest.fn() })),
+      };
+
+      const count = await provider.provideTokenCount(
+        {} as any,
+        {
+          content: [
+            new vscode.LanguageModelToolResultPart("call_1", [
+              new vscode.LanguageModelTextPart("a long tool result body"),
+            ]),
+          ],
+        } as any,
+        token as any,
+      );
+
+      // The old text-only counting fell back to 2 tokens per part here.
+      expect(count).toBeGreaterThan(2);
+    });
   });
 });
