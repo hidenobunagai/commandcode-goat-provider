@@ -13,12 +13,17 @@
  *
  * claude-* ids use /provider/v1/messages (budget-based thinking) and are skipped.
  * Key: COMMANDCODE_API_KEY, else ~/.dsh/.credentials.yaml. Each run spends a few requests per model.
+ *
+ * Since 2026-12-23 the Provider API requires a CommandCode-Session-Id header on every
+ * request; one UUID is minted per run and sent on all of the run's calls.
  */
+import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 
 const RUNGS = ["off", "low", "medium", "high", "xhigh", "max"] as const;
 const URL = "https://api.commandcode.ai/provider/v1/chat/completions";
+const SESSION_ID = randomUUID();
 const PROMPT = "What is the sum of the digits of 2^50? Reply with the number only.";
 
 function apiKey(): string {
@@ -45,7 +50,11 @@ async function call(key: string, model: string, rung?: string): Promise<Result> 
   if (rung) body.reasoning_effort = rung;
   const res = await fetch(URL, {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "CommandCode-Session-Id": SESSION_ID,
+    },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(90_000),
   }).catch((e) => ({ status: 0, text: async () => String(e) }) as Response);
