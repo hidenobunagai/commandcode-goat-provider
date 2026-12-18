@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.74] - 2026-12-18
+
+### Fixed
+
+- **Provider API session ID (mandatory from 2026-12-23)** — every chat request now sends a `CommandCode-Session-Id` header, as Command Code requires for the Provider API from 2026-12-23 00:00 UTC (requests without one fail with 400 `session_id_required`). One UUID is minted per conversation and reused across all of its turns and retry attempts, on both the OpenAI `/chat/completions` and Anthropic `/messages` paths. Because the VS Code language-model API exposes no conversation identifier, the conversation is keyed by a hash of its first user text, which stays identical across turns. The Jev `/systemone` decision call is exempt from the requirement and is unchanged.
+
 ## [0.1.73] - 2026-12-18
 
 ### Removed

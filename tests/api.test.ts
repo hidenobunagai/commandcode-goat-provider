@@ -1,7 +1,10 @@
 import {
+  buildChatCompletionHeaders,
   fetchModels,
   fetchWithRetry,
   requestSystemOne,
+  resetSessionIds,
+  sessionIdForMessages,
   streamChatCompletion,
   throwApiError,
 } from "../src/api";
@@ -783,5 +786,87 @@ describe("requestSystemOne", () => {
   it("throws on a body that is not JSON", async () => {
     global.fetch = jest.fn().mockResolvedValue(new Response("<html>"));
     await expect(requestSystemOne("secret", {})).rejects.toThrow("Jev returned malformed JSON");
+  });
+});
+
+describe("CommandCode-Session-Id", () => {
+  const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+  beforeEach(() => {
+    resetSessionIds();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("includes the session header only when a session ID is given", () => {
+    expect(buildChatCompletionHeaders("secret")["CommandCode-Session-Id"]).toBeUndefined();
+    expect(buildChatCompletionHeaders("secret", undefined, false, "session-1")).toMatchObject({
+      "CommandCode-Session-Id": "session-1",
+    });
+  });
+
+  it("reuses one ID across the turns of a conversation as its history grows", () => {
+    const first = sessionIdForMessages([
+      { role: "system", content: "You are an assistant." },
+      { role: "user", content: "Fix the login bug" },
+    ]);
+    const later = sessionIdForMessages([
+      { role: "system", content: "You are an assistant." },
+      { role: "user", content: "Fix the login bug" },
+      { role: "assistant", content: "Looking into it." },
+      { role: "user", content: "Any progress?" },
+    ]);
+    expect(first).toMatch(UUID_PATTERN);
+    expect(later).toBe(first);
+  });
+
+  it("mints a different ID for a conversation with a different first user text", () => {
+    const a = sessionIdForMessages([{ role: "user", content: "Fix the login bug" }]);
+    const b = sessionIdForMessages([{ role: "user", content: "Write a haiku" }]);
+    expect(a).not.toBe(b);
+  });
+
+  it("reads text parts in array-shaped content (OpenAI and Anthropic shapes)", () => {
+    const openAiStyle = sessionIdForMessages([
+      { role: "user", content: [{ type: "text", text: "Fix the login bug" }] },
+    ]);
+    const anthropicStyle = sessionIdForMessages([
+      { role: "user", content: [{ type: "text", text: "Fix the login bug" }] },
+    ]);
+    const plain = sessionIdForMessages([{ role: "user", content: "Fix the login bug" }]);
+    expect(openAiStyle).toBe(plain);
+    expect(anthropicStyle).toBe(plain);
+  });
+
+  it("falls back to an ephemeral ID when no user text exists", () => {
+    const a = sessionIdForMessages([{ role: "assistant", content: "Hello" }]);
+    const b = sessionIdForMessages([{ role: "assistant", content: "Hello" }]);
+    expect(a).toMatch(UUID_PATTERN);
+    expect(b).toMatch(UUID_PATTERN);
+    expect(a).not.toBe(b);
+  });
+
+  it("sends a stable session header on chat completion requests", async () => {
+    global.fetch = jest.fn().mockResolvedValue(new Response("data: [DONE]\n\n", { status: 200 }));
+
+    const messages = [{ role: "user" as const, content: "Fix the login bug" }];
+    for (let turn = 0; turn < 2; turn++) {
+      for await (const _chunk of streamChatCompletion("secret", {
+        model: "deepseek/deepseek-v4-flash",
+        messages,
+        stream: true,
+      })) {
+        void _chunk;
+      }
+    }
+
+    const calls = (global.fetch as jest.Mock).mock.calls;
+    expect(calls).toHaveLength(2);
+    const firstId = calls[0][1].headers["CommandCode-Session-Id"];
+    const secondId = calls[1][1].headers["CommandCode-Session-Id"];
+    expect(firstId).toMatch(UUID_PATTERN);
+    expect(secondId).toBe(firstId);
   });
 });

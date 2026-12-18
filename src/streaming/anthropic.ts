@@ -2,7 +2,7 @@
 import * as vscode from "vscode";
 import { buildMissingToolCallNudge, looksLikeActionAnnouncement } from "../announcement";
 import { convertMessagesToAnthropic, convertToolsToAnthropic } from "../anthropic-conversion";
-import { fetchWithRetry, throwApiError } from "../api";
+import { fetchWithRetry, sessionIdForMessages, throwApiError } from "../api";
 import { BASE_URL, ANTHROPIC_MAX_TOOL_RESULT_CHARS, REQUEST_TIMEOUT_MS } from "../constants";
 import { buildProviderIdentityGuidance, sanitizeSystemPromptForModel } from "../guidance";
 import { captureLog, debugLog } from "../output-channel";
@@ -59,6 +59,11 @@ export async function handleAnthropicRequest(params: AnthropicRequestParams): Pr
   if (apiMessages.length === 0) {
     throw new Error("No messages to send to Anthropic API");
   }
+
+  // One session ID for the whole conversation, shared by every retry attempt
+  // below (the Provider API requires the CommandCode-Session-Id header from
+  // 2026-12-23; see sessionIdForMessages in ../api).
+  const sessionId = sessionIdForMessages(apiMessages);
 
   // Reasoning models may consume the entire output budget on internal thinking
   // before producing any visible text/tool calls.  Allow multiple retries with
@@ -147,6 +152,7 @@ export async function handleAnthropicRequest(params: AnthropicRequestParams): Pr
           "Content-Type": "application/json",
           ...(userAgent ? { "User-Agent": userAgent } : {}),
           ...(enableZdr ? { "x-cmd-zdr": "1" } : {}),
+          "CommandCode-Session-Id": sessionId,
         },
         signal: combinedSignal,
         body: JSON.stringify(requestBody),

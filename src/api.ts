@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from "node:crypto";
 import { BASE_RETRY_DELAY_MS, BASE_URL, MAX_RETRY_DELAY_MS, REQUEST_TIMEOUT_MS } from "./constants";
 import { debugLog } from "./output-channel";
 import { readSseLines } from "./streaming/sse";
@@ -224,16 +225,85 @@ export async function fetchModels(userAgent?: string): Promise<CommandCodeApiMod
   }
 }
 
+/**
+ * Session IDs for the Provider API. From 2026-12-23 00:00 UTC, Command Code
+ * rejects every Provider API chat request that lacks a
+ * `CommandCode-Session-Id` header (400 `session_id_required`), so each
+ * conversation must send one stable ID: minted when the conversation starts
+ * and reused on every later request of that conversation. The ID also groups
+ * the conversation's requests for prompt-cache reuse on the server side.
+ *
+ * VS Code's language-model API hands this provider the full message history
+ * on every request but no conversation identifier, so a conversation is keyed
+ * by its first user text — the one part of the history that stays identical
+ * across all of its turns (the system prompt repeats across conversations,
+ * and the latest user text changes every turn). Two conversations that happen
+ * to open with the same first user text share an ID; that only merges their
+ * server-side cache grouping and is harmless.
+ */
+const MAX_TRACKED_SESSION_IDS = 64;
+const sessionIdsByConversation = new Map<string, string>();
+
+/** Text of one chat message, across the OpenAI and Anthropic wire shapes. */
+function messageText(content: string | readonly unknown[] | undefined): string {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  return content
+    .map((part) =>
+      part && typeof part === "object" && "text" in part && typeof part.text === "string"
+        ? part.text
+        : "",
+    )
+    .join("");
+}
+
+/**
+ * The session ID for the conversation a message list belongs to, minting and
+ * remembering a fresh UUID the first time a conversation is seen. A message
+ * list with no user text at all (a bare tool continuation) has no stable
+ * anchor to key on, so it gets an ephemeral ID — still enough to satisfy the
+ * API, just without cache grouping.
+ */
+export function sessionIdForMessages(
+  messages: readonly { role: string; content: string | readonly unknown[] }[],
+): string {
+  const firstUserText = messages
+    .filter((message) => message.role === "user")
+    .map((message) => messageText(message.content))
+    .find((text) => text.trim() !== "");
+  if (firstUserText === undefined) return randomUUID();
+
+  const key = createHash("sha256").update(firstUserText).digest("hex");
+  const existing = sessionIdsByConversation.get(key);
+  if (existing) return existing;
+
+  const sessionId = randomUUID();
+  sessionIdsByConversation.set(key, sessionId);
+  if (sessionIdsByConversation.size > MAX_TRACKED_SESSION_IDS) {
+    // Map iterates in insertion order, so the first key is the oldest.
+    const oldest = sessionIdsByConversation.keys().next().value;
+    if (oldest !== undefined) sessionIdsByConversation.delete(oldest);
+  }
+  return sessionId;
+}
+
+/** Forget every minted session ID (tests). */
+export function resetSessionIds(): void {
+  sessionIdsByConversation.clear();
+}
+
 export function buildChatCompletionHeaders(
   apiKey: string,
   userAgent?: string,
   enableZdr?: boolean,
+  sessionId?: string,
 ): Record<string, string> {
   return {
     Authorization: `Bearer ${apiKey}`,
     "Content-Type": "application/json",
     ...(userAgent ? { "User-Agent": userAgent } : {}),
     ...(enableZdr ? { "x-cmd-zdr": "1" } : {}),
+    ...(sessionId ? { "CommandCode-Session-Id": sessionId } : {}),
   };
 }
 
@@ -260,7 +330,12 @@ async function createChatCompletionResponse(
     `${BASE_URL}/chat/completions`,
     {
       method: "POST",
-      headers: buildChatCompletionHeaders(apiKey, userAgent, enableZdr),
+      headers: buildChatCompletionHeaders(
+        apiKey,
+        userAgent,
+        enableZdr,
+        sessionIdForMessages(requestBody.messages),
+      ),
       body: JSON.stringify(payload),
       signal: combinedSignal,
     },
