@@ -114,6 +114,8 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `subquadratic/subq-savant-1.4`           | SubQ Savant 1.4                   | 4,194,304      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `stealth/crux-alpha:free`                | Crux Alpha                        | 1,048,576      | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
 | `mistral/mistral-large-4`                | Mistral Large 4                   | 524,288        | 131,072    | OpenAI        | ✓ (`high`)                      | ✓      |
+| `mistral/mistral-5-flash`                | Mistral 5 Flash                   | 1,048,576        | 131,072    | OpenAI        | ✓ (`low,high,max`)               | ✓      |
+| `mistral/mistral-5-nano`                | Mistral 5 Nano                   | 1,048,576        | 131,072    | OpenAI        | ✓ (`low,high,max`)               | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `google/gemini-4-neon`                   | Gemini 4 Neon                     | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `google/gemini-4-carbon`                 | Gemini 4 Carbon                   | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | ✓      |

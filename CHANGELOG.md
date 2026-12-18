@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.76] - 2026-12-19
+
+### Added
+
+- **`mistral/mistral-5-flash` and `mistral/mistral-5-nano` added to catalog** (114 models) — the live Command Code API now serves both Mistral 5 preview models (released 2026-12-17; 1,048,576 ctx, 131,072 max output, Go and above, openai `/chat/completions` protocol). Vision is on (Pixtral image input) and the effort picker offers `low,high,max`, the three `reasoning_effort` values Mistral documents (default `high`; `medium` and `xhigh` are not vendor values). The ladders are recorded in `docs/effort-decisions.json`; the live default-thinking / `off` probe could not be run because no API key was available to the sync job. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
 ## [0.1.75] - 2026-12-18
 
 ### Fixed

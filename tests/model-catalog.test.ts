@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(112);
+  expect(FALLBACK_MODELS.length).toBe(114);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -261,6 +261,17 @@ test("includes the 2026-10-10 new models with curated capabilities", () => {
   expect(mistral.apiFormat).toBe("openai");
   expect(mistral.supportsVision).toBe(true);
   expect(mistral.supportedReasoningEfforts).toEqual(["high"]);
+
+  // Mistral 5 Flash / Nano (2026-12-17): openai protocol, vision on, low/high/max ladder
+  for (const [id, name] of [
+    ["mistral/mistral-5-flash", "Mistral 5 Flash"],
+    ["mistral/mistral-5-nano", "Mistral 5 Nano"],
+  ]) {
+    const m5 = inferModelInfo({ id, name, context_length: 1_048_576 });
+    expect(m5.apiFormat).toBe("openai");
+    expect(m5.supportsVision).toBe(true);
+    expect(m5.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  }
 });
 
 test("includes the 2026-10-12 new models with curated capabilities", () => {

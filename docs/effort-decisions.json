@@ -884,5 +884,23 @@
     ],
     "source": "OpenAI model docs (developers.openai.com/api/docs/models/gpt-6.3-astra) and reasoning guide (developers.openai.com/api/docs/guides/reasoning): GPT-6.3 Astra supports reasoning effort low, medium, high, xhigh, and max (reasoning.effort in Responses API / reasoning_effort in Chat Completions; omit reasoning effort only when using persistent reasoning); input modalities text, image, audio; 1,050,000 context window; 128,000 max output tokens. OpenRouter live metadata (openai/gpt-6.3-astra, 2026-12-12): reasoning and reasoning_effort supported, input text+image+file+audio, 1,050,000 ctx, 128,000 max_completion_tokens. commandcode.ai/models/gpt-6-3-astra: Reasons before answering, Text input, Image input, Text output badges; Max and up; released 2026-12-11; protocol openai (/chat/completions, /responses). Same five-rung ladder as sibling gpt-6.2-astra and gpt-6-astra. Probe not run 2026-12-12: COMMANDCODE_API_KEY unavailable to this run.",
     "decided": "2026-12-12"
+  },
+  "mistral/mistral-5-flash": {
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "source": "Mistral AI model card (huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) and vLLM fork README (github.com/mistral/Mistral5-NemoChonk-Preview): Mistral 5 Flash preview has configurable reasoning_effort low|high|max (default high), Pixtral vision encoder (text+image in, text out), 1,048,576 ctx; commandcode.ai/models/mistral-5-flash: image input, reasoningEfforts list of 4 (off + the 3 rungs), Go and above, released 2026-12-17; gateway rungs: low, high, max (medium/xhigh are not vendor values). protocol openai (/chat/completions only). Probe not run 2026-12-19: COMMANDCODE_API_KEY unavailable to this run, so default-thinking and off-rejection are unverified.",
+    "decided": "2026-12-19"
+  },
+  "mistral/mistral-5-nano": {
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "source": "Mistral AI model card (huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) and vLLM fork README (github.com/mistral/Mistral5-NemoChonk-Preview): Mistral 5 Nano preview has configurable reasoning_effort low|high|max (default high), Pixtral vision encoder (text+image in, text out), 1,048,576 ctx; commandcode.ai/models/mistral-5-nano: image input, reasoningEfforts list of 4 (off + the 3 rungs), Go and above, released 2026-12-17; gateway rungs: low, high, max (medium/xhigh are not vendor values). protocol openai (/chat/completions only). Probe not run 2026-12-19: COMMANDCODE_API_KEY unavailable to this run, so default-thinking and off-rejection are unverified.",
+    "decided": "2026-12-19"
   }
 }
