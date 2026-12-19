@@ -118,6 +118,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `mistral/mistral-5-nano`                | Mistral 5 Nano                   | 1,048,576        | 131,072    | OpenAI        | ✓ (`low,high,max`)               | ✓      |
 | `meta/muse-wonder-1.0`                   | Muse Wonder                       | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `google/gemini-4-neon`                   | Gemini 4 Neon                     | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |
+| `google/gemini-helium`                   | Gemini Helium                     | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |
 | `google/gemini-4-carbon`                 | Gemini 4 Carbon                   | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `google/gemini-4-argon`                  | Gemini 4 Argon                    | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `Qwen/Qwen3.8-Max-Prime`                 | Qwen 3.8 Max Prime                | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh`)     | ✓      |

@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(114);
+  expect(FALLBACK_MODELS.length).toBe(115);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -504,6 +504,21 @@ test("includes the 2026-11-20 new models with curated capabilities", () => {
   expect(neon.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh"]);
   expect(neon.contextWindow).toBe(1_000_000);
   expect(neon.maxOutput).toBe(65_536);
+});
+
+test("includes the 2026-12-20 new model with curated capabilities", () => {
+  // Gemini Helium: openai protocol, vision on, low..xhigh ladder (Google: thinking_level minimal/low/medium/high (default)/xhigh; minimal is not a gateway rung)
+  const helium = inferModelInfo({
+    id: "google/gemini-helium",
+    name: "Gemini Helium",
+    context_length: 1_000_000,
+  });
+  expect(helium.apiFormat).toBe("openai");
+  expect(helium.supportsVision).toBe(true);
+  expect(helium.supportsThinking).toBe(true);
+  expect(helium.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh"]);
+  expect(helium.contextWindow).toBe(1_000_000);
+  expect(helium.maxOutput).toBe(65_536);
 });
 
 test("includes the 2026-11-24 new model with curated capabilities", () => {

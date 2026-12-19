@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.77] - 2026-12-20
+
+### Added
+
+- **`google/gemini-helium` added to catalog** (115 models) — the live Command Code API now serves Gemini Helium (released 2026-12-18; 1,000,000 ctx, 65,536 max output, GOAT and above, openai `/chat/completions` protocol). Vision is on (image input) and the effort picker offers `low,medium,high,xhigh`: Google documents `thinking_level` minimal/low/medium/high (default)/xhigh, and `minimal` is not a gateway rung. The ladder is recorded in `docs/effort-decisions.json`; the live default-thinking / `off` probe could not be run because no API key was available to the sync job. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
 ## [0.1.76] - 2026-12-19
 
 ### Added

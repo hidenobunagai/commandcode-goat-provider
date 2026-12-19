@@ -902,5 +902,15 @@
     ],
     "source": "Mistral AI model card (huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) and vLLM fork README (github.com/mistral/Mistral5-NemoChonk-Preview): Mistral 5 Nano preview has configurable reasoning_effort low|high|max (default high), Pixtral vision encoder (text+image in, text out), 1,048,576 ctx; commandcode.ai/models/mistral-5-nano: image input, reasoningEfforts list of 4 (off + the 3 rungs), Go and above, released 2026-12-17; gateway rungs: low, high, max (medium/xhigh are not vendor values). protocol openai (/chat/completions only). Probe not run 2026-12-19: COMMANDCODE_API_KEY unavailable to this run, so default-thinking and off-rejection are unverified.",
     "decided": "2026-12-19"
+  },
+  "google/gemini-helium": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "source": "Google AI Studio thinking guide (ai.google.dev/gemini-api/docs/thinking, fetched 2026-12-20): table row 'gemini-helium | On (high) | minimal, low, medium, high, xhigh' (thinking on by default at high). Gateway rungs are low, medium, high, xhigh, max: minimal is not a gateway rung (siblings gemini-3.6-flash / gemini-3.5-flash-lite also drop it) and max is not offered by Google. commandcode.ai/models/gemini-helium: Reasons before answering + Text input + Image input + Text output badges, 1M ctx, $1.50/M in, $7.50/M out, GOAT and above, released 2026-12-18; protocol openai (non-claude id). Probe not run 2026-12-20: COMMANDCODE_API_KEY unavailable to this run, so default-thinking and off-rejection are unverified.",
+    "decided": "2026-12-20"
   }
 }
