@@ -68,3 +68,7 @@ reason = "Transitive dev dependency from @vscode/vsce via cheerio -> cheerio-sel
 [[IgnoredVulns]]
 id = "GHSA-9j36-46c5-8qff"
 reason = "Transitive dev dependency from @vscode/vsce via cheerio -> cheerio-select / css-select -> css-what 6.2.2 (packaging tooling only, not shipped in the extension); fix requires major 8.x bump"
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+reason = "Transitive dev dependency from @vscode/vsce via cheerio -> parse5 7.3.0 (packaging tooling only, not shipped in the extension); fix requires major 8.x bump (8.1.1)"
