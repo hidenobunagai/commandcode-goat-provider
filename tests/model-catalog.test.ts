@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(115);
+  expect(FALLBACK_MODELS.length).toBe(116);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -664,4 +664,20 @@ test("includes the 2026-12-12 new model with curated capabilities", () => {
   expect(astra.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
   expect(astra.contextWindow).toBe(1_050_000);
   expect(astra.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-22 new model with curated capabilities", () => {
+  // SubQ Savant 1.5: openai protocol, vision on, low/high/max ladder (SubQ API: default high, reasoning cannot be turned off)
+  const savant = inferModelInfo({
+    id: "subquadratic/subq-savant-1.5",
+    name: "SubQ Savant 1.5",
+    context_length: 4_194_304,
+  });
+  expect(savant.apiFormat).toBe("openai");
+  expect(savant.isUserSelectable).toBe(true);
+  expect(savant.supportsVision).toBe(true);
+  expect(savant.supportsThinking).toBe(true);
+  expect(savant.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
+  expect(savant.contextWindow).toBe(4_194_304);
+  expect(savant.maxOutput).toBe(131_072);
 });

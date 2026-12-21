@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.78] - 2026-12-22
+
+### Added
+
+- **`subquadratic/subq-savant-1.5` added to catalog** (116 models) — the live Command Code API now serves SubQ Savant 1.5 (released 2026-12-21; 4,194,304 ctx, 131,072 max output, Go and above, openai `/chat/completions` protocol). Vision is on (image input) and the effort picker offers `low,high,max`: SubQ documents `reasoning_effort` low/high (default)/max with reasoning always on (`none` returns 400; `minimal`/`medium`/`xhigh` are accepted only as aliases for `low`/`high`/`max`). The ladder is recorded in `docs/effort-decisions.json`; the live default-thinking / `off` probe could not be run because no API key was available to the sync job. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
 ## [0.1.77] - 2026-12-20
 
 ### Added
