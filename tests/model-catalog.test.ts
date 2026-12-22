@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(116);
+  expect(FALLBACK_MODELS.length).toBe(118);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -680,4 +680,22 @@ test("includes the 2026-12-22 new model with curated capabilities", () => {
   expect(savant.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   expect(savant.contextWindow).toBe(4_194_304);
   expect(savant.maxOutput).toBe(131_072);
+});
+
+test("includes the 2026-12-23 new models with curated capabilities", () => {
+  // Claude Sonnet 5.6 and Opus 5.6: anthropic protocol, vision on, full five-rung ladder
+  // (Anthropic: always-on adaptive thinking with output_config.effort low..max, default medium).
+  for (const [id, name] of [
+    ["claude-sonnet-5-6", "Claude Sonnet 5.6"],
+    ["claude-opus-5-6", "Claude Opus 5.6"],
+  ]) {
+    const info = inferModelInfo({ id, name, context_length: 1_000_000 });
+    expect(info.apiFormat).toBe("anthropic");
+    expect(info.isUserSelectable).toBe(true);
+    expect(info.supportsVision).toBe(true);
+    expect(info.supportsThinking).toBe(true);
+    expect(info.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+    expect(info.contextWindow).toBe(1_000_000);
+    expect(info.maxOutput).toBe(65_536);
+  }
 });

@@ -89,9 +89,11 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `meta/muse-spark-1.1`                    | Muse Spark 1.1                    | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | Yes    |
 | `claude-sonnet-5`                        | Claude Sonnet 5                   | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
 | `claude-sonnet-5-5`                      | Claude Sonnet 5.5                 | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
+| `claude-sonnet-5-6`                      | Claude Sonnet 5.6                 | 1,000,000      | 65,536     | Anthropic     | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `claude-sonnet-4-6`                      | Claude Sonnet 4.6                 | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
 | `claude-opus-5`                          | Claude Opus 5                     | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
 | `claude-opus-5-5`                        | Claude Opus 5.5                   | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
+| `claude-opus-5-6`                        | Claude Opus 5.6                   | 1,000,000      | 65,536     | Anthropic     | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `claude-opus-4-8`                        | Claude Opus 4.8                   | 1M             | 65,536     | Anthropic     | low, medium, high, xhigh, max   | Yes    |
 | `claude-haiku-4-5-20251001`              | Claude Haiku 4.5                  | 200K           | 65,536     | Anthropic     | -                               | Yes    |
 | `gpt-5.6-terra`                          | GPT-5.6 Terra                     | 1.05M          | 65,536     | OpenAI        | low, medium, high, xhigh, max   | Yes    |

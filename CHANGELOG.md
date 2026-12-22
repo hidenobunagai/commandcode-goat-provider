@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.79] - 2026-12-23
+
+### Added
+
+- **`claude-sonnet-5-6` and `claude-opus-5-6` added to catalog** (118 models) — the live Command Code API now serves Claude Sonnet 5.6 (GOAT and up) and Claude Opus 5.6 (Max and up), released 2026-12-21 and listed on Command Code on 2026-12-22 (1,000,000 ctx, 65,536 max output via the Claude family default, anthropic `/messages` protocol). Vision is on (image input) and the effort picker offers `low,medium,high,xhigh,max`: Anthropic documents always-on adaptive thinking (`thinking: {"type": "disabled"}` returns 400) with all five `output_config.effort` levels (default `medium`) for both models. Both ladders are recorded in `docs/effort-decisions.json`; `scripts/probe-efforts.ts` skips `claude-*` (anthropic-protocol) ids and no API key was available on the run host. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
 ## [0.1.78] - 2026-12-22
 
 ### Added

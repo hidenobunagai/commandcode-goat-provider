@@ -921,5 +921,27 @@
     ],
     "source": "SubQ API docs (docs.subq.ai/using-the-api/models/ and docs.subq.ai/endpoints/chat-completions-api/#reasoning-effort, fetched 2026-12-22): SubQ Savant 1.5 (subq-savant-1.5) always reasons before answering with default reasoning_effort high, accepting low, high, or max (minimal/medium/xhigh are accepted only as OpenAI-compatibility aliases for low/high/max); reasoning cannot be turned off ('none' returns 400 unsupported_value). Modalities: Text (input and output), Image (input only), plus Files. commandcode.ai/models/subq-savant-1-5: Reasons before answering, Text input, Image input, Text output badges, 4.19M ctx (4,194,304), Go and above, released 2026-12-21; protocol openai (/chat/completions). Gateway rungs low, high, max mapped 1:1 (same as subquadratic/subq-savant-1.4). Probe not run 2026-12-22: COMMANDCODE_API_KEY unavailable to this run, so live default-thinking and off-rejection were not probed.",
     "decided": "2026-12-22"
+  },
+  "claude-sonnet-5-6": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "Anthropic Claude Platform docs (platform.claude.com/docs/en/build-with-claude/effort and platform.claude.com/docs/en/models/sonnet-5-6/overview, fetched 2026-12-23): Claude Sonnet 5.6 (released 2026-12-21) has always-on adaptive thinking (thinking: {type: 'disabled'} returns 400) and supports all five output_config.effort levels: low, medium (default), high, xhigh, max; 1M ctx, 128K max output, text and images -> text. commandcode.ai/models/claude-sonnet-5-6: Reasons before answering, Text input, Image input badges, 1M ctx, GOAT and up, $2/M in, $10/M out, released 2026-12-22; protocol anthropic (claude-* rule, live API supported_endpoints /messages only). scripts/probe-efforts.ts skips anthropic-protocol claude-* ids (and no COMMANDCODE_API_KEY is available on this run host). Same five-rung ladder as sibling claude-sonnet-5-5 and claude-fable-5-2.",
+    "decided": "2026-12-23"
+  },
+  "claude-opus-5-6": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "Anthropic Claude Platform docs (platform.claude.com/docs/en/build-with-claude/effort and platform.claude.com/docs/en/models/opus-5-6/overview, fetched 2026-12-23): Claude Opus 5.6 (released 2026-12-21) has always-on adaptive thinking (thinking: {type: 'disabled'} returns 400) and supports all five output_config.effort levels: low, medium (default), high, xhigh, max; 1M ctx, 128K max output, text and images -> text. commandcode.ai/models/claude-opus-5-6: Reasons before answering, Text input, Image input badges, 1M ctx, Max and up, $4/M in, $20/M out, released 2026-12-22; protocol anthropic (claude-* rule, live API supported_endpoints /messages only). scripts/probe-efforts.ts skips anthropic-protocol claude-* ids (and no COMMANDCODE_API_KEY is available on this run host). Same five-rung ladder as sibling claude-opus-5-5 and claude-fable-5-2.",
+    "decided": "2026-12-23"
   }
 }
