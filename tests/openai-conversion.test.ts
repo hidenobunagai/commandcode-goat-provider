@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { OcGoChatMessage } from "../src/types";
 import { convertMessages, convertTools, extractReasoningContent } from "../src/openai-conversion";
-import { estimateMessagesTokens, estimateTokens } from "../src/tokenizer";
+import { estimateMessagesTokens, estimateTokens, IMAGE_TOKEN_ESTIMATE } from "../src/tokenizer";
 
 describe("convertMessages", () => {
   it("converts user text message", () => {
@@ -215,6 +215,41 @@ describe("estimateMessagesTokens", () => {
     expect(estimateMessagesTokens(messages as any)).toBe(
       estimateTokens("Hello") + estimateTokens("world"),
     );
+  });
+
+  it("counts a flat estimate for an image part instead of zero", () => {
+    const messages = [{ content: [{ mimeType: "image/png", data: new Uint8Array([1, 2, 3]) }] }];
+    expect(estimateMessagesTokens(messages as any)).toBe(IMAGE_TOKEN_ESTIMATE);
+    expect(IMAGE_TOKEN_ESTIMATE).toBeGreaterThan(0);
+  });
+
+  it("counts image parts held in bytes and buffer fields too", () => {
+    const messages = [
+      { content: [{ mimeType: "image/jpeg", bytes: new Uint8Array([1, 2, 3]) }] },
+      { content: [{ mimeType: "image/png", buffer: new Uint8Array([1, 2, 3]).buffer }] },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(2 * IMAGE_TOKEN_ESTIMATE);
+  });
+
+  it("adds the image estimate on top of text in the same message", () => {
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelTextPart("Hello"),
+          { mimeType: "image/png", data: new Uint8Array([1, 2, 3]) },
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("Hello") + IMAGE_TOKEN_ESTIMATE,
+    );
+  });
+
+  it("does not count a non-image data part as an image", () => {
+    const messages = [
+      { content: [{ mimeType: "text/plain", data: new TextEncoder().encode("Hello") }] },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(estimateTokens("Hello"));
   });
 
   it("does not throw on a circular tool call input", () => {
