@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.80] - 2026-12-24
+
+### Fixed
+
+- **Token estimates now count image parts** — `estimateMessagesTokens` previously counted text, text data, tool call and tool result parts, but image parts contributed zero tokens even though every vision model charges hundreds of tokens or more per image. That undercount fed both VS Code's token accounting via `provideTokenCount` and GOAT Auto's escalation to a larger-context model, so a screenshot-heavy conversation could be sent to a model whose window it did not actually fit in, and an image-only message estimated to zero in the request path. Each image part now adds a flat `IMAGE_TOKEN_ESTIMATE` of 1,024 tokens (via the existing `extractImageData` helper, covering the `data` / `bytes` / `buffer` shapes): pixel dimensions are not available at the estimation layer and encoded byte size is a poor proxy (a large flat-colour screenshot compresses to very few bytes but is charged by its dimensions), so a conservative flat middle value is used.
+
 ## [0.1.79] - 2026-12-23
 
 ### Added
