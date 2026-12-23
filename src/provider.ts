@@ -582,13 +582,12 @@ export class CommandCodeChatModelProvider implements LanguageModelChatProvider {
     if (typeof text === "string") {
       return Promise.resolve(estimateTokens(text));
     }
-    // Share the message estimator so tool calls and tool results are
-    // counted the same way here as in the request path; counting only
+    // Share the message estimator so tool calls, tool results and images
+    // are counted the same way here as in the request path; counting only
     // text parts reported near-zero for tool-heavy agent messages.
     const estimated = estimateMessagesTokens([text as never]);
     if (estimated === 0) {
-      // No countable content (e.g. an image-only message): keep the
-      // historical per-part fallback.
+      // No countable content at all: keep the historical per-part fallback.
       return Promise.resolve(2 * text.content.length);
     }
     return Promise.resolve(estimated);

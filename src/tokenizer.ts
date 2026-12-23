@@ -1,11 +1,27 @@
 import * as vscode from "vscode";
 import {
+  extractImageData,
   getDataPartTextValue,
   getTextPartValue,
   getToolCallInfo,
   getToolResultEntries,
   type LegacyPart,
 } from "./message-parts";
+
+/**
+ * Flat token estimate for one image part.
+ *
+ * Vision models charge for images by size/detail (tiling or dimension
+ * formulas), typically from a few hundred tokens for a small image up to
+ * roughly 1,500 for a large screenshot.  At this layer only the encoded
+ * bytes and MIME type are available — not the pixel dimensions — and the
+ * byte size is a poor proxy (a large flat-colour screenshot compresses to
+ * very few bytes but is still charged by its dimensions).  A flat 1,024
+ * tokens is a conservative middle value: it keeps image-heavy
+ * conversations from being estimated at near zero, without claiming a
+ * precision the inputs cannot support.
+ */
+export const IMAGE_TOKEN_ESTIMATE = 1024;
 
 /**
  * CJK and full-width characters.  Modern tokenizers typically encode these at
@@ -56,6 +72,18 @@ export function estimateMessagesTokens(
       const textValue = getTextPartValue(part) ?? getDataPartTextValue(part);
       if (textValue !== undefined) {
         total += estimateTokens(textValue);
+        continue;
+      }
+
+      // Image parts were previously counted as zero tokens, even though
+      // every vision model charges hundreds of tokens or more for an
+      // image.  That undercount feeds the same consumers as the tool-part
+      // undercount below — VS Code's token accounting and GOAT Auto's
+      // escalation to a larger-context model — so a conversation built
+      // around screenshots could be sent to a model whose window it did
+      // not actually fit in, and an image-only message estimated to 0.
+      if (extractImageData(part)) {
+        total += IMAGE_TOKEN_ESTIMATE;
         continue;
       }
 
