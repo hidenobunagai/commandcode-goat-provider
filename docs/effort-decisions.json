@@ -943,5 +943,13 @@
     ],
     "source": "Anthropic Claude Platform docs (platform.claude.com/docs/en/build-with-claude/effort and platform.claude.com/docs/en/models/opus-5-6/overview, fetched 2026-12-23): Claude Opus 5.6 (released 2026-12-21) has always-on adaptive thinking (thinking: {type: 'disabled'} returns 400) and supports all five output_config.effort levels: low, medium (default), high, xhigh, max; 1M ctx, 128K max output, text and images -> text. commandcode.ai/models/claude-opus-5-6: Reasons before answering, Text input, Image input badges, 1M ctx, Max and up, $4/M in, $20/M out, released 2026-12-22; protocol anthropic (claude-* rule, live API supported_endpoints /messages only). scripts/probe-efforts.ts skips anthropic-protocol claude-* ids (and no COMMANDCODE_API_KEY is available on this run host). Same five-rung ladder as sibling claude-opus-5-5 and claude-fable-5-2.",
     "decided": "2026-12-23"
+  },
+  "tencent/hy4.1-flash": {
+    "efforts": [
+      "low",
+      "high"
+    ],
+    "source": "Tencent Hy4.1-flash Hugging Face model card (tencent/Hy4.1-flash, via web search 2026-12-25): reasoning_effort high (default, explicit thinking) | no_think (direct answers); no further rungs documented. commandcode.ai/models/hy4-1-flash (released 2026-12-24, 1.02M ctx, $0.07/$0.28): badges Reasons before answering, Text input, Image input. No pi-ai entry yet. Sibling tencent/hy4-flash, tencent/hy4 and tencent/hy4-preview use the Hy4 family ladder low,high (OpenRouter/pi-ai explicit maps off:none, low, high), applied here; 'no_think' maps to the gateway's off, which is not a ladder rung. probe not run 2026-12-25: COMMANDCODE_API_KEY unavailable to this run (default-thinking / off-acceptance unverified).",
+    "decided": "2026-12-25"
   }
 }

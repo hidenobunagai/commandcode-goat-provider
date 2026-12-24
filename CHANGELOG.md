@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.81] - 2026-12-25
+
+### Added
+
+- **`tencent/hy4.1-flash` added to catalog** (119 models) — the live Command Code API now serves Tencent Hy4.1 Flash (released 2026-12-24; upgraded Hy4 Flash for coding, frontend and agentic work; 1,024,000 ctx, 131,072 max output via the default, openai `/chat/completions` protocol). Vision is on (image input) and the effort picker offers `low,high`: Tencent's model card documents `reasoning_effort` high (default) and `no_think` only, so the Hy4 family ladder shared with `tencent/hy4-flash`, `tencent/hy4` and `tencent/hy4-preview` is applied. The decision is recorded in `docs/effort-decisions.json`; the live default-thinking / `off` probe could not be run because no API key was available to the sync job. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
 ## [0.1.80] - 2026-12-24
 
 ### Fixed

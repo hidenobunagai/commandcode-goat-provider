@@ -213,7 +213,7 @@ test("orders reasoning efforts from least to most intensive", () => {
 });
 
 test("provides every official catalog model as a selectable fallback", () => {
-  expect(FALLBACK_MODELS.length).toBe(118);
+  expect(FALLBACK_MODELS.length).toBe(119);
   expect(FALLBACK_MODELS.every((model) => model.isUserSelectable)).toBe(true);
 });
 
@@ -698,4 +698,19 @@ test("includes the 2026-12-23 new models with curated capabilities", () => {
     expect(info.contextWindow).toBe(1_000_000);
     expect(info.maxOutput).toBe(65_536);
   }
+});
+
+test("includes the 2026-12-25 Tencent Hy4.1 Flash model with curated capabilities", () => {
+  // Hy4.1 Flash: upgraded Hy4 Flash, image input + reasoning; Hy4 family ladder (low / high)
+  const hy41Flash = inferModelInfo({
+    id: "tencent/hy4.1-flash",
+    name: "Tencent Hy4.1 Flash",
+    context_length: 1_024_000,
+  });
+  expect(hy41Flash.apiFormat).toBe("openai");
+  expect(hy41Flash.supportsVision).toBe(true);
+  expect(hy41Flash.supportsThinking).toBe(true);
+  expect(hy41Flash.supportedReasoningEfforts).toEqual(["low", "high"]);
+  expect(hy41Flash.contextWindow).toBe(1_024_000);
+  expect(hy41Flash.maxOutput).toBe(131_072);
 });
