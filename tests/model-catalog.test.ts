@@ -146,7 +146,7 @@ test("applies the researched 2026-10-02 effort ladders", () => {
   });
   expect(v4.supportedReasoningEfforts).toEqual(["high", "max"]);
 
-  // Kimi K3 / K3.1 Pro: vendor low/high/max; Kimi K2.7-Code: low/high/xhigh
+  // Kimi K3.2 Flash: vendor low/medium/high/xhigh/max; Kimi K3 / K3.1 Pro: vendor low/high/max; Kimi K2.7-Code: low/high/xhigh
   // (medium rejected 400 by the Moonshot route, max rejected on the base id).
   const k31 = inferModelInfo({
     id: "moonshotai/Kimi-K3.1-Pro",
@@ -155,6 +155,13 @@ test("applies the researched 2026-10-02 effort ladders", () => {
   });
   expect(k31.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   expect(k31.supportsVision).toBe(true);
+  const k32 = inferModelInfo({
+    id: "moonshotai/Kimi-K3.2-Flash",
+    name: "K",
+    context_length: 1_048_576,
+  });
+  expect(k32.supportedReasoningEfforts).toEqual(["low", "medium", "high", "xhigh", "max"]);
+  expect(k32.supportsVision).toBe(true);
   const k3 = inferModelInfo({ id: "moonshotai/Kimi-K3", name: "K", context_length: 1_000_000 });
   expect(k3.supportedReasoningEfforts).toEqual(["low", "high", "max"]);
   const k27 = inferModelInfo({

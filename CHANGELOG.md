@@ -1,5 +1,15 @@
 # Change Log
 
+## [0.1.83] - 2026-12-29
+
+### Added
+
+- **`moonshotai/Kimi-K3.2-Flash` added to catalog** (119 models) — the live Command Code API now serves Kimi K3.2 Flash (released 2026-12-28; fast, low-cost reasoning model with vision and a 1M context; 1,048,576 ctx, 65,536 max output via the Kimi family default, openai `/chat/completions` protocol). Vision is on (image input) and the effort picker offers `low,medium,high,xhigh,max`: the Kimi API docs list all five `reasoning_effort` levels for `kimi-k3.2-flash` (default `max`, reasoning always on and not disableable), unlike Kimi K3 / K3.1 Pro which only offer `low,high,max`. The decision is recorded in `docs/effort-decisions.json`; the live default-thinking / `off` probe could not be run because no API key was available to the sync job. `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md`, `README.md` and `tests/model-catalog.test.ts` are updated.
+
+### Removed
+
+- **`moonshotai/Kimi-K2.6` removed from catalog** — the live Command Code API no longer serves it, so it is dropped from `OFFICIAL_MODELS`, `VISION_SET`, `EFFORTS_MAP`, `PROTOCOL_MAP`, `docs/models.md` and `README.md`. The `reasoning_content` workaround still matches any `kimi-k2.6` id, so a pinned legacy id keeps working.
+
 ## [0.1.82] - 2026-12-29
 
 ### Fixed

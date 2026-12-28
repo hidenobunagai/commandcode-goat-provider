@@ -30,6 +30,7 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `deepseek/deepseek-v4.1-flash-fast`      | DeepSeek V4.1 Flash Fast (latest) | 1,000,000      | 65,536     | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `deepseek/deepseek-v4.1-flash-ultrafast` | DeepSeek V4.1 Flash Ultrafast     | 1,048,576      | 65,536     | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `inclusionai/ling-3.1-flash`             | Ling 3.1 Flash                    | 262,144        | 131,072    | OpenAI        | ✓ (`low,medium,high`)           | ✗      |
+| `moonshotai/Kimi-K3.2-Flash`             | Kimi K3.2 Flash                   | 1,048,576      | 65,536     | OpenAI        | ✓ (`low,medium,high,xhigh,max`) | ✓      |
 | `moonshotai/Kimi-K3.1-Pro`               | Kimi K3.1 Pro                     | 1,048,576      | 65,536     | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `moonshotai/Kimi-K3`                     | Kimi K3                           | 1,048,576      | 131,072    | OpenAI        | ✓ (`low,high,max`)              | ✓      |
 | `moonshotai/Kimi-K2.7-Code`              | Kimi K2.7 Code                    | 262,144        | 262,144    | OpenAI        | ✓ (`low,high,xhigh`)            | ✓      |
@@ -68,7 +69,6 @@ At runtime, the extension fetches the dynamic model list from `GET https://api.c
 | `Qwen/Qwen3.6-Max-Preview`               | Qwen 3.6 Max Preview              | 200,000        | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | No     |
 | `zai-org/GLM-5.1`                        | GLM-5.1                           | 200,000        | 32,768     | OpenAI        | -                               | ✗      |
 | `zai-org/GLM-5.2`                        | GLM-5.2                           | 1,000,000      | 131,072    | OpenAI        | ✓ (`high,max`)                  | ✗      |
-| `moonshotai/Kimi-K2.6`                   | Kimi K2.6                         | 256,000        | 65,536     | OpenAI        | ✓ (`low,high,xhigh`)            | ✓      |
 | `moonshotai/Kimi-K2.7-Code-Highspeed`    | Kimi K2.7 Code HighSpeed          | 262,000        | 65,536     | OpenAI        | ✓ (`low,high,xhigh`)            | ✓      |
 | `Qwen/Qwen3.7-Max`                       | Qwen 3.7 Max                      | 1M             | 65,536     | OpenAI        | ✓ (`low,medium,high`)           | ✓      |
 | `zai-org/GLM-5.2-Fast`                   | GLM-5.2 Fast                      | 1M             | 65,536     | OpenAI        | ✓ (`high,max`)                  | No     |

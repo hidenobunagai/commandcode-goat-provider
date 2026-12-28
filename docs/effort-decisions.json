@@ -951,5 +951,16 @@
     ],
     "source": "Tencent Hy4.1-flash Hugging Face model card (tencent/Hy4.1-flash, via web search 2026-12-25): reasoning_effort high (default, explicit thinking) | no_think (direct answers); no further rungs documented. commandcode.ai/models/hy4-1-flash (released 2026-12-24, 1.02M ctx, $0.07/$0.28): badges Reasons before answering, Text input, Image input. No pi-ai entry yet. Sibling tencent/hy4-flash, tencent/hy4 and tencent/hy4-preview use the Hy4 family ladder low,high (OpenRouter/pi-ai explicit maps off:none, low, high), applied here; 'no_think' maps to the gateway's off, which is not a ladder rung. probe not run 2026-12-25: COMMANDCODE_API_KEY unavailable to this run (default-thinking / off-acceptance unverified).",
     "decided": "2026-12-25"
+  },
+  "moonshotai/Kimi-K3.2-Flash": {
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "source": "Kimi API docs (platform.kimi.ai/docs/guide/use-reasoning-effort and /use-thinking-models, fetched 2026-12-29): kimi-k3.2-flash reasoning and Preserved Thinking always on, top-level reasoning_effort supports low/medium/high/xhigh/max (default max); the K3/K3.1 Pro ladder low/high/max does NOT apply to Flash; thinking cannot be disabled (K3 series always reason, no thinking parameter). commandcode.ai/models/kimi-k3-2-flash: 'fast, low-cost reasoning with vision & 1M context', API id moonshotai/Kimi-K3.2-Flash. Live probe not run: no COMMANDCODE_API_KEY available on the run host (scripts/probe-efforts.ts needs one); default-thinking and off-rejected taken from vendor docs.",
+    "decided": "2026-12-29"
   }
 }
