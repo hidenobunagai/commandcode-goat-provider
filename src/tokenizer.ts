@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import {
+  countToolResultImages,
   extractImageData,
   getDataPartTextValue,
   getTextPartValue,
@@ -104,6 +105,14 @@ export function estimateMessagesTokens(
 
       for (const entry of getToolResultEntries([part])) {
         total += estimateTokens(entry.content);
+        // Images embedded in a tool result (screenshots, image-reading
+        // tools) are part of the conversation context just like top-level
+        // image parts, so each adds the same flat estimate.  Without this
+        // their only contribution was the short placeholder text the
+        // conversion substitutes for them — and, before that placeholder
+        // existed, a JSON dump of their bytes whose size scaled with the
+        // encoded image instead of its token cost.
+        total += countToolResultImages(part) * IMAGE_TOKEN_ESTIMATE;
       }
     }
   }

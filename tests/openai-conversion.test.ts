@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { OcGoChatMessage } from "../src/types";
 import { convertMessages, convertTools, extractReasoningContent } from "../src/openai-conversion";
+import { toolResultImagePlaceholder } from "../src/message-parts";
 import { estimateMessagesTokens, estimateTokens, IMAGE_TOKEN_ESTIMATE } from "../src/tokenizer";
 
 describe("convertMessages", () => {
@@ -245,6 +246,63 @@ describe("estimateMessagesTokens", () => {
     );
   });
 
+  it("counts a flat estimate for an image inside a tool result", () => {
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            { mimeType: "image/png", data: new Uint8Array([1, 2, 3]) },
+          ]),
+        ],
+      },
+    ];
+    // The placeholder text is what the conversion actually sends for the
+    // image; the image itself adds the same flat estimate as a top-level
+    // image part.
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens(toolResultImagePlaceholder("image/png")) + IMAGE_TOKEN_ESTIMATE,
+    );
+  });
+
+  it("counts a tool-result image by the flat estimate, not by its encoded size", () => {
+    const small = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            { mimeType: "image/png", data: new Uint8Array([1, 2, 3]) },
+          ]),
+        ],
+      },
+    ];
+    const large = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            { mimeType: "image/png", data: new Uint8Array(200_000) },
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(large as any)).toBe(estimateMessagesTokens(small as any));
+  });
+
+  it("adds the tool-result image estimate on top of the result's text", () => {
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart("file contents here"),
+            { mimeType: "image/jpeg", bytes: new Uint8Array([1, 2, 3]) },
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens(`file contents here\n${toolResultImagePlaceholder("image/jpeg")}`) +
+        IMAGE_TOKEN_ESTIMATE,
+    );
+  });
+
   it("does not count a non-image data part as an image", () => {
     const messages = [
       { content: [{ mimeType: "text/plain", data: new TextEncoder().encode("Hello") }] },
@@ -379,6 +437,25 @@ describe("convertMessages with tools", () => {
     expect(result[0].role).toBe("tool");
     expect(result[0].tool_call_id).toBe("call_1");
     expect(result[0].content).toBe("Sunny, 25C");
+  });
+
+  it("replaces an image inside a tool result with a placeholder, not a byte dump", () => {
+    const messages = [
+      {
+        role: vscode.LanguageModelChatMessageRole.User,
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart("screenshot:"),
+            { mimeType: "image/png", data: new Uint8Array([1, 2, 3]) },
+          ]),
+        ],
+      },
+    ];
+    const result = convertMessages(messages as any);
+    expect(result).toHaveLength(1);
+    expect(result[0].role).toBe("tool");
+    expect(result[0].content).toBe(`screenshot:\n${toolResultImagePlaceholder("image/png")}`);
+    expect(result[0].content).not.toContain('"0"');
   });
 
   it("converts structured tool result parts via value field", () => {
