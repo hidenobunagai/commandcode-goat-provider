@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.82] - 2026-12-29
+
+### Fixed
+
+- **Token estimates now count images inside tool results, and tool-result text no longer dumps image bytes** — an image embedded in a tool result (a screenshot or image-reading tool) fell through to the generic fallback in `getToolResultTexts`, which JSON-stringified its byte container (`{"0":1,"1":2,…}`). The OpenAI and Anthropic conversions therefore sent a meaningless dump as tool-result text that grew with the encoded image size — up to the tool-result truncation limit — crowding out the result's real text, and `estimateMessagesTokens` estimated that dump, so a small image counted almost nothing while a large screenshot could count more than the context window. Tool-result images now become a short `[image: <mimeType>]` placeholder in the flattened text (via the new `toolResultImagePlaceholder` / `countToolResultImages` helpers in `message-parts.ts`), and the estimator adds the same flat `IMAGE_TOKEN_ESTIMATE` of 1,024 tokens per embedded image as for top-level image parts (v0.1.80), independent of the encoded byte size.
+
 ## [0.1.81] - 2026-12-25
 
 ### Added
