@@ -182,6 +182,29 @@ export function getToolCallInfo(
   return undefined;
 }
 
+/** Text placeholder sent in place of an image embedded in a tool result. */
+export function toolResultImagePlaceholder(mimeType: string): string {
+  return `[image: ${mimeType}]`;
+}
+
+/** Number of image parts embedded in one tool result part (0 for other parts). */
+export function countToolResultImages(part: vscode.LanguageModelInputPart | LegacyPart): number {
+  const candidate = part as { callId?: string; content?: unknown[] };
+  if (typeof candidate.callId !== "string" || !Array.isArray(candidate.content)) {
+    return 0;
+  }
+  let count = 0;
+  for (const inner of candidate.content) {
+    if (isIgnorableToolResultPart(inner as vscode.LanguageModelInputPart | LegacyPart)) {
+      continue;
+    }
+    if (extractImageData(inner as vscode.LanguageModelInputPart | LegacyPart)) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
 function getToolResultTexts(part: vscode.LanguageModelInputPart | LegacyPart): string[] {
   const results: string[] = [];
   const candidate = part as { callId?: string; content?: unknown[] };
@@ -210,6 +233,19 @@ function getToolResultTexts(part: vscode.LanguageModelInputPart | LegacyPart): s
         getDataPartTextValue(inner as vscode.LanguageModelInputPart | LegacyPart);
       if (textValue !== undefined) {
         results.push(textValue);
+        continue;
+      }
+      // An image inside a tool result (a screenshot or image-reading tool)
+      // is not text: the generic fallback below would JSON-stringify its
+      // byte container (`{"0":1,"1":2,…}`), sending a meaningless dump
+      // that grows with the encoded size — up to the tool-result
+      // truncation limit — and crowding out the result's real text.  The
+      // conversions flatten tool results to text, so a short placeholder
+      // is all that can be sent; the token estimator counts the image
+      // itself separately (see countToolResultImages / tokenizer).
+      const image = extractImageData(inner as vscode.LanguageModelInputPart | LegacyPart);
+      if (image) {
+        results.push(toolResultImagePlaceholder(image.mimeType));
         continue;
       }
       debugLog("Unhandled tool result part", inner);
